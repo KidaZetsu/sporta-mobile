@@ -1,7 +1,19 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-
+<resources>
     <style name="Base.Theme.Sporta" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/sporta_red</item>
+        <item name="colorOnPrimary">@color/sporta_surface</item>
+        <item name="colorSecondary">@color/sporta_orange</item>
+        <item name="colorOnSecondary">@color/sporta_charcoal</item>
+        <item name="colorSurface">@color/sporta_surface</item>
+        <item name="colorOnSurface">@color/sporta_charcoal</item>
+        <item name="colorOnSurfaceVariant">@color/sporta_text_secondary</item>
+        <item name="colorOutlineVariant">@color/sporta_border</item>
+        <item name="colorError">@color/sporta_deep_red</item>
+        <item name="android:colorBackground">@color/sporta_background</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Sporta.Title</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Sporta.Body</item>
+        <item name="materialButtonStyle">@style/Widget.Sporta.Button</item>
     </style>
 
     <style name="Theme.Sporta" parent="Base.Theme.Sporta" />

@@ -116,7 +116,7 @@
                 android:fontFamily="@font/inter_semibold"
                 android:text="Masuk"
                 android:textColor="@color/white"
-                app:cornerRadius="12dp"
+                app:cornerRadius="@dimen/sporta_corner_button"
                 app:icon="@drawable/ic_login"
                 app:iconGravity="textStart"
                 app:iconPadding="8dp" />
@@ -147,7 +147,7 @@
         android:fontFamily="@font/inter_semibold"
         android:text="Masuk sebagai Tamu"
         android:textColor="@color/sporta_red"
-        app:cornerRadius="12dp"
+        app:cornerRadius="@dimen/sporta_corner_button"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvOr"

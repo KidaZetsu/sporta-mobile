@@ -1,3 +1,7 @@
 <resources>
     <dimen name="fab_margin">16dp</dimen>
+    <dimen name="sporta_corner_button">12dp</dimen>
+    <dimen name="sporta_space_small">8dp</dimen>
+    <dimen name="sporta_space_screen">20dp</dimen>
+    <dimen name="sporta_icon_size">24dp</dimen>
 </resources>

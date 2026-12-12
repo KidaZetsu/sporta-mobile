@@ -16,16 +16,16 @@
 
     <color name="level_pemula">#2E9E5B</color>
     <color name="level_menengah">#F5A524</color>
-    <color name="level_mahir">#D62828</color>
+    <color name="level_mahir">@color/sporta_red</color>
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
     <color name="sporta_orange_soft">#FDEBD3</color>
 
-    <color name="tutorial_red">#D62828</color>
-    <color name="tutorial_orange">#F77F00</color>
-    <color name="tutorial_charcoal">#1C1C21</color>
+    <color name="tutorial_red">@color/sporta_red</color>
+    <color name="tutorial_orange">@color/sporta_orange</color>
+    <color name="tutorial_charcoal">@color/sporta_charcoal</color>
     <color name="dot_normal">#99FFFFFF</color>
     <color name="dot_selected">#FFFFFF</color>
 </resources>

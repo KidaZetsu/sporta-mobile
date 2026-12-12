@@ -3,6 +3,7 @@ package com.example.sporta.Progress
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.core.view.isVisible
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
@@ -14,6 +15,8 @@ import com.example.sporta.data.AppDatabase
 import com.example.sporta.data.entity.RiwayatEntity
 import com.example.sporta.databinding.FragmentProgressBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
 class ProgressFragment : Fragment(R.layout.fragment_progress) {
@@ -21,6 +24,7 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
     private var _binding: FragmentProgressBinding? = null
     private val binding get() = _binding!!
 
+    private var observation: Job? = null
     private lateinit var db: AppDatabase
     private lateinit var riwayatAdapter: RiwayatAdapter
 
@@ -30,7 +34,7 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
 
         // Toolbar
         (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Progress"
+        (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.nav_progress)
 
         db = AppDatabase.getInstance(requireContext())
 
@@ -48,6 +52,7 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
         // Tombol + membuka form
         binding.fabTambah.setOnClickListener { bukaForm() }
 
+        binding.statusRiwayat.retry.setOnClickListener { amatiDatabase() }
         amatiDatabase()
     }
 
@@ -62,24 +67,36 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
 
     // Mendengarkan Flow dari DAO: setiap tabel berubah, daftar ikut berubah
     private fun amatiDatabase() {
-        viewLifecycleOwner.lifecycleScope.launch {
+        observation?.cancel()
+        observation = viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                db.riwayatDao().semuaRiwayat().collect { daftar ->
-                    riwayatAdapter.submitList(daftar)
-                    tampilkanRingkasan(daftar)
-                }
+                tampilkanStatus(R.string.riwayat_loading)
+                db.riwayatDao().semuaRiwayat()
+                    .catch { tampilkanStatus(R.string.riwayat_error) }
+                    .collect { daftar ->
+                        riwayatAdapter.submitList(daftar)
+                        if (daftar.isEmpty()) {
+                            tampilkanStatus(R.string.riwayat_empty)
+                        } else {
+                            binding.statusRiwayat.root.isVisible = false
+                            binding.rvRiwayat.isVisible = true
+                            binding.tvRingkasan.isVisible = true
+                            val totalRep = daftar.sumOf { it.jumlahSet * it.jumlahRep }
+                            binding.tvRingkasan.text = getString(R.string.ringkasan_riwayat, daftar.size, totalRep)
+                        }
+                    }
             }
         }
     }
 
-    private fun tampilkanRingkasan(daftar: List<RiwayatEntity>) {
-        if (daftar.isEmpty()) {
-            binding.tvKosong.visibility = View.VISIBLE
-            binding.tvRingkasan.text = "Belum ada sesi tercatat"
-        } else {
-            binding.tvKosong.visibility = View.GONE
-            val totalRep = daftar.sumOf { it.jumlahSet * it.jumlahRep }
-            binding.tvRingkasan.text = "${daftar.size} sesi tercatat · $totalRep repetisi total"
+    private fun tampilkanStatus(@androidx.annotation.StringRes pesan: Int) {
+        binding.rvRiwayat.isVisible = false
+        binding.tvRingkasan.isVisible = false
+        binding.statusRiwayat.apply {
+            root.isVisible = true
+            message.setText(pesan)
+            progress.isVisible = pesan == R.string.riwayat_loading
+            retry.isVisible = pesan == R.string.riwayat_error
         }
     }
 
