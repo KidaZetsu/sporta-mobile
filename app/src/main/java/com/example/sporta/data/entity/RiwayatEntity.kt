@@ -1,5 +1,6 @@
 package com.example.sporta.data.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -8,6 +9,7 @@ import androidx.room.PrimaryKey
 data class RiwayatEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
+    @ColumnInfo(defaultValue = "'guest'") val pemilik: String,
     val namaGerakan: String,
     val jumlahSet: Int,
     val jumlahRep: Int,

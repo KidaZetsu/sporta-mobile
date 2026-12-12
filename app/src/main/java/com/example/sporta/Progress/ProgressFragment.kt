@@ -1,5 +1,7 @@
 package com.example.sporta.Progress
 
+import com.example.sporta.data.Sesi
+import android.widget.Toast
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -71,7 +73,8 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
         observation = viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 tampilkanStatus(R.string.riwayat_loading)
-                db.riwayatDao().semuaRiwayat()
+                val pemilik = Sesi.pemilik(requireContext()) ?: return@repeatOnLifecycle
+                db.riwayatDao().semuaRiwayat(pemilik)
                     .catch { tampilkanStatus(R.string.riwayat_error) }
                     .collect { daftar ->
                         riwayatAdapter.submitList(daftar)
@@ -107,7 +110,14 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
             .setMessage("Yakin ingin menghapus catatan ${riwayat.namaGerakan}?")
             .setPositiveButton("Ya") { _, _ ->
                 viewLifecycleOwner.lifecycleScope.launch {
-                    db.riwayatDao().delete(riwayat)
+                    val pemilik = Sesi.pemilik(requireContext()) ?: return@launch
+                    try {
+                        check(db.riwayatDao().delete(riwayat.id, pemilik) == 1)
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Toast.makeText(requireContext(), R.string.riwayat_hapus_gagal, Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
             .setNegativeButton("Batal", null)

@@ -6,13 +6,13 @@ import retrofit2.http.Header
 
 internal interface KatalogApi {
     @GET("rest/v1/gerakan?select=*&order=id")
-    suspend fun gerakan(@Header("apikey") key: String): List<BarisGerakan>
+    suspend fun gerakan(@Header("Authorization") auth: String?): List<BarisGerakan>
 
     @GET("rest/v1/program?select=*&order=id")
-    suspend fun program(@Header("apikey") key: String): List<BarisProgram>
+    suspend fun program(@Header("Authorization") auth: String?): List<BarisProgram>
 
     @GET("rest/v1/program_gerakan?select=*&order=urutan")
-    suspend fun urutan(@Header("apikey") key: String): List<BarisUrutan>
+    suspend fun urutan(@Header("Authorization") auth: String?): List<BarisUrutan>
 }
 
 internal data class BarisGerakan(

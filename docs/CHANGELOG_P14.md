@@ -84,3 +84,52 @@ Pemilik proyek melaporkan bahwa M1 sudah berhasil dibangun dan dijalankan di emu
 3. Aktifkan mode pesawat dan pastikan Wi-Fi emulator juga mati. Kembali ke Beranda lalu buka Pusat Latihan lagi. Setelah percobaan selesai, subtitle harus menyatakan katalog online tidak tersedia dan data lokal dipakai. Cek 12 gerakan, 6 program, gambar lokal serta detail. Tambah satu catatan uji dan pastikan tersimpan. Nyalakan internet dan buka kembali Pusat Latihan untuk melihat status Supabase kembali.
 4. Untuk uji tanpa key, kosongkan sementara hanya nilai `SUPABASE_KEY` di konfigurasi lokal, pertahankan `sdk.dir`, lalu build dan jalankan kembali. Status harus **Katalog lokal** dan Network Inspector tidak mencatat GET katalog. Pulihkan key dan build kembali setelah pengujian.
 5. Untuk menguji HTTP gagal tanpa mengubah database server, gunakan aturan respons Network Inspector pada build debug untuk mengembalikan 503 pada endpoint `program_gerakan`. Buka kembali Pusat Latihan dan pastikan seluruh katalog jatuh balik ke lokal meski dua GET pertama sukses. Nonaktifkan aturan setelah pengujian.
+
+## M3 — Akun Supabase dan riwayat per pemilik
+
+Pemilik proyek melaporkan M2 sudah berjalan di emulator sebelum M3 dimulai.
+
+### Perubahan dan keputusan
+
+- Layar Masuk mendukung email dan kata sandi, pendaftaran dengan nama pengguna, serta Tamu. Validasi dan status tersedia dalam bahasa Indonesia. Form dapat digulir saat keyboard terbuka. ViewModel menjaga permintaan yang sedang berjalan saat layar berputar.
+- Pendaftaran mengirim nama sebagai metadata melalui Supabase Auth; trigger database yang sudah dikonfigurasi membuat profil. Sapaan memakai nama dari metadata pengguna. Aplikasi tidak menyimpan kata sandi. Tanpa konfigurasi Supabase tombol Tamu tetap tersedia.
+- Sesi akun menyimpan ID pengguna, nama, token akses, refresh token, dan waktu kedaluwarsa dalam preferensi privat aplikasi yang dikecualikan dari backup dan transfer perangkat. Setelah masuk, permintaan katalog memakai publishable key serta token akses pengguna. Menjelang kedaluwarsa, token diperbarui sebelum permintaan katalog. Gangguan jaringan tetap memungkinkan penggunaan riwayat lokal. Jika server menolak refresh token sebagai tidak valid, aplikasi meminta login lagi.
+- Keluar langsung membersihkan sesi di perangkat. Saat ada token, aplikasi juga mencoba menutup sesi perangkat tersebut di Supabase. Jika offline, pencabutan di server tidak dapat dikonfirmasi. Login simulasi versi lama meminta pengguna memilih mode Tamu atau masuk dengan akun asli sekali setelah pembaruan.
+- Room versi 2 menambahkan kolom pemilik. Migrasi 1 → 2 menetapkan semua catatan lama sebagai milik Tamu dan mempertahankan ID, tanggal, set, repetisi, serta catatan. Akun memakai UUID dari Supabase. Daftar dan ringkasan dibatasi per pemilik; baca detail, ubah, dan hapus menggunakan ID catatan sekaligus pemilik. Catatan akun disimpan di perangkat ini. Akun yang sama bisa membukanya lagi setelah logout dan login pada instalasi tersebut.
+
+### File yang disentuh
+
+- `app/src/main/java/com/example/sporta/BaseActivity.kt`
+- `app/src/main/java/com/example/sporta/Home/HomeFragment.kt`
+- `app/src/main/java/com/example/sporta/Latihan/LatihanActivity.kt`
+- `app/src/main/java/com/example/sporta/LoginActivity.kt`
+- `app/src/main/java/com/example/sporta/Progress/ProgressFragment.kt`
+- `app/src/main/java/com/example/sporta/Progress/RiwayatFormActivity.kt`
+- `app/src/main/java/com/example/sporta/SplashScreenActivity.kt`
+- `app/src/main/java/com/example/sporta/data/AppDatabase.kt`
+- `app/src/main/java/com/example/sporta/data/AuthApi.kt`
+- `app/src/main/java/com/example/sporta/data/KatalogApi.kt`
+- `app/src/main/java/com/example/sporta/data/KatalogRepository.kt`
+- `app/src/main/java/com/example/sporta/data/Sesi.kt`
+- `app/src/main/java/com/example/sporta/data/dao/RiwayatDao.kt`
+- `app/src/main/java/com/example/sporta/data/entity/RiwayatEntity.kt`
+- `app/src/main/res/layout/activity_login.xml`
+- `app/src/main/res/layout/fragment_home.xml`
+- `app/src/main/res/values/strings.xml`
+- `app/src/main/res/xml/backup_rules.xml`
+- `app/src/main/res/xml/data_extraction_rules.xml`
+- `docs/CHANGELOG_P14.md`
+
+### Verifikasi
+
+- Skrip uji SQLite menjalankan pernyataan migrasi serta kueri DAO dari kode M3 pada database sementara. Seluruh nilai baris lama identik setelah migrasi dan pemiliknya Tamu. Pengujian Tamu, akun A, dan akun B berhasil untuk daftar, baca per ID, ubah dan hapus, termasuk percobaan lintas pemilik yang memengaruhi nol baris.
+- Build bersih `gradlew.bat assembleDebug` dengan konfigurasi Supabase lokal berhasil membuat APK debug di salinan sementara proyek, memakai cache dependensi Gradle offline. Build M3 tanpa konfigurasi Supabase belum diuji terpisah.
+- Pendaftaran, login, refresh, logout server dan tampilan M3 belum diuji lewat emulator pada proyek Supabase pengguna.
+
+### Pemeriksaan di emulator
+
+1. Dengan satu catatan uji di instalasi M2, pasang M3 sebagai pembaruan lewat Run di Android Studio pada emulator yang sama. Pertahankan data aplikasi dan signing key debug. Pilih Tamu lalu periksa nama, jumlah set, repetisi dan tanggal catatan lama.
+2. Keluar, daftar akun uji A dengan email, nama dan kata sandi. Periksa sapaan nama dan riwayat awal kosong. Tambah satu catatan khas A. Tutup dan buka kembali aplikasi; pastikan sesi dan catatan A tetap tersedia.
+3. Keluar lalu masuk sebagai akun B atau Tamu. Periksa catatan A tidak muncul. Ubah catatan uji milik B atau Tamu. Masuk kembali sebagai A; pastikan riwayat A utuh. Pada mode Tamu, cek lagi catatan dari versi M2.
+4. Coba alamat email salah format, kata sandi kosong, kredensial salah, dan jaringan terputus. Pastikan pesan dapat dipahami, tombol dapat digunakan kembali, serta pilihan Tamu berfungsi offline. Pada akun yang sudah masuk, periksa katalog online dan fallback lokal.
+5. Untuk memeriksa pembaruan sesi, buka kembali aplikasi setelah masa berlaku token akses. Pastikan katalog kembali online dan pemilik riwayat tetap sama. Gunakan email uji dan sembunyikan kata sandi/token pada bukti laporan.

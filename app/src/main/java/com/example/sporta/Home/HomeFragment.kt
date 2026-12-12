@@ -1,6 +1,6 @@
 package com.example.sporta.Home
 
-import android.content.Context
+import com.example.sporta.data.Sesi
 import android.content.Intent
 import android.os.Bundle
 import com.example.sporta.Latihan.LatihanActivity
@@ -62,15 +62,8 @@ class HomeFragment : Fragment() {
             }
         }, viewLifecycleOwner, Lifecycle.State.RESUMED)
 
-        // Sapaan dari SharedPreferences
-        val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
-        val username = sharedPref.getString("username", "Pengguna")
-        binding.tvWelcome.text = "Halo, $username"
-
-        // Info tamu hanya muncul kalau login sebagai Tamu
-        if (username == "Tamu") {
-            binding.tvGuestNote.visibility = View.VISIBLE
-        }
+        binding.tvWelcome.text = getString(R.string.auth_sapaan, Sesi.nama(requireContext()))
+        if (Sesi.pemilik(requireContext()) == Sesi.TAMU) binding.tvGuestNote.visibility = View.VISIBLE
 
         // Logout dengan konfirmasi
         binding.btnLogout.setOnClickListener {
@@ -78,9 +71,7 @@ class HomeFragment : Fragment() {
                 .setTitle("Logout")
                 .setMessage("Apakah Anda yakin ingin keluar?")
                 .setPositiveButton("Ya") { dialog, _ ->
-                    val editor = sharedPref.edit()
-                    editor.clear()
-                    editor.apply()
+                    Sesi.keluar(requireContext())
                     dialog.dismiss()
 
                     val intent = Intent(requireContext(), LoginActivity::class.java)

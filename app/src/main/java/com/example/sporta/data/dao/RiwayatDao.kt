@@ -1,10 +1,8 @@
 package com.example.sporta.data.dao
 
 import androidx.room.Dao
-import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
-import androidx.room.Update
 import com.example.sporta.data.entity.RiwayatEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -12,19 +10,20 @@ import kotlinx.coroutines.flow.Flow
 interface RiwayatDao {
 
     // Membaca semua catatan, terbaru di atas. Flow: otomatis mengirim daftar baru setiap tabel berubah
-    @Query("SELECT * FROM riwayat_latihan ORDER BY tanggal DESC")
-    fun semuaRiwayat(): Flow<List<RiwayatEntity>>
+    @Query("SELECT * FROM riwayat_latihan WHERE pemilik = :pemilik ORDER BY tanggal DESC")
+    fun semuaRiwayat(pemilik: String): Flow<List<RiwayatEntity>>
 
     // Mengambil satu catatan berdasarkan id (dipakai saat mengubah catatan)
-    @Query("SELECT * FROM riwayat_latihan WHERE id = :id")
-    suspend fun cariById(id: Int): RiwayatEntity?
+    @Query("SELECT * FROM riwayat_latihan WHERE id = :id AND pemilik = :pemilik")
+    suspend fun cariById(id: Int, pemilik: String): RiwayatEntity?
 
     @Insert
     suspend fun insert(riwayat: RiwayatEntity)
 
-    @Update
-    suspend fun update(riwayat: RiwayatEntity)
+    @Query("""UPDATE riwayat_latihan SET namaGerakan = :nama, jumlahSet = :setBaru,
+              jumlahRep = :rep, catatan = :catatan WHERE id = :id AND pemilik = :pemilik""")
+    suspend fun update(id: Int, pemilik: String, nama: String, setBaru: Int, rep: Int, catatan: String): Int
 
-    @Delete
-    suspend fun delete(riwayat: RiwayatEntity)
+    @Query("DELETE FROM riwayat_latihan WHERE id = :id AND pemilik = :pemilik")
+    suspend fun delete(id: Int, pemilik: String): Int
 }

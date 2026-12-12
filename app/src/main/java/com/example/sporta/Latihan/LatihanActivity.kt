@@ -1,5 +1,6 @@
 package com.example.sporta.Latihan
 
+import com.example.sporta.data.muatKatalogAktif
 import com.example.sporta.data.KatalogRepository
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
@@ -18,7 +19,7 @@ class LatihanActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        lifecycleScope.launch { KatalogRepository.muat() }
+        lifecycleScope.launch { muatKatalogAktif() }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

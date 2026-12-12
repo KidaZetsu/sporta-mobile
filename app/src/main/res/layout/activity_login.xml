@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -7,14 +7,19 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/sporta_background"
+    android:fillViewport="true"
     tools:context=".LoginActivity">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="24dp">
 
     <ImageView
         android:id="@+id/ivLogo"
         android:layout_width="64dp"
         android:layout_height="84dp"
-        android:layout_marginTop="64dp"
-        android:contentDescription="Logo Sporta"
+        android:layout_marginTop="24dp"
+        android:contentDescription="@string/app_name"
         android:scaleType="fitCenter"
         android:src="@drawable/logo_sporta"
         app:layout_constraintEnd_toEndOf="parent"
@@ -27,7 +32,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:fontFamily="@font/montserrat_extrabold"
-        android:text="Selamat datang, Spartan!"
+        android:text="@string/auth_judul"
         android:textColor="@color/sporta_charcoal"
         android:textSize="24sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -40,7 +45,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:fontFamily="@font/inter_regular"
-        android:text="Masuk untuk menyimpan progres latihanmu."
+        android:text="@string/auth_info"
         android:textColor="@color/sporta_text_secondary"
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -73,7 +78,8 @@
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Username"
+                android:hint="@string/auth_nama"
+                android:visibility="gone"
                 app:endIconMode="clear_text"
                 app:errorEnabled="true"
                 app:startIconDrawable="@drawable/ic_edit">
@@ -88,15 +94,33 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilEmail"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/auth_email"
+                app:endIconMode="clear_text"
+                app:errorEnabled="true"
+                app:startIconDrawable="@drawable/ic_edit">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_regular"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilPassword"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:hint="Password"
+                android:hint="@string/auth_sandi"
                 app:endIconMode="password_toggle"
-                app:errorEnabled="true"
-                app:helperText="Isi sama dengan username untuk masuk">
+                app:errorEnabled="true">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtPassword"
@@ -114,12 +138,26 @@
                 android:layout_marginTop="16dp"
                 android:backgroundTint="@color/sporta_red"
                 android:fontFamily="@font/inter_semibold"
-                android:text="Masuk"
+                android:text="@string/auth_masuk"
                 android:textColor="@color/white"
                 app:cornerRadius="@dimen/sporta_corner_button"
                 app:icon="@drawable/ic_login"
                 app:iconGravity="textStart"
                 app:iconPadding="8dp" />
+            <TextView
+                android:id="@+id/pesan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/sporta_deep_red"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMode"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/auth_buat" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -129,7 +167,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:fontFamily="@font/inter_regular"
-        android:text="atau"
+        android:text="@string/auth_atau"
         android:textColor="@color/sporta_text_secondary"
         android:textSize="13sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -145,7 +183,7 @@
         android:layout_marginEnd="24dp"
         android:backgroundTint="@color/white"
         android:fontFamily="@font/inter_semibold"
-        android:text="Masuk sebagai Tamu"
+        android:text="@string/auth_guest"
         android:textColor="@color/sporta_red"
         app:cornerRadius="@dimen/sporta_corner_button"
         app:layout_constraintEnd_toEndOf="parent"
@@ -154,4 +192,5 @@
         app:strokeColor="@color/sporta_red"
         app:strokeWidth="1dp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

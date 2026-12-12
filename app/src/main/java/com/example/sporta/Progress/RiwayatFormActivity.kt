@@ -1,6 +1,8 @@
 package com.example.sporta.Progress
 
+import com.example.sporta.data.muatKatalogAktif
 import com.example.sporta.data.KatalogRepository
+import com.example.sporta.data.Sesi
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Toast
@@ -25,13 +27,14 @@ class RiwayatFormActivity : AppCompatActivity() {
     private lateinit var db: AppDatabase
 
     // -1 berarti mode tambah, selain itu mode ubah
+    private lateinit var pemilik: String
     private var idUbah = -1
     // Catatan lama yang dimuat dari database (hanya terisi di mode ubah)
     private var riwayatLama: RiwayatEntity? = null
 
     override fun onStart() {
         super.onStart()
-        lifecycleScope.launch { KatalogRepository.muat() }
+        lifecycleScope.launch { muatKatalogAktif() }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,6 +48,7 @@ class RiwayatFormActivity : AppCompatActivity() {
             insets
         }
 
+        pemilik = Sesi.pemilik(this) ?: run { finish(); return }
         db = AppDatabase.getInstance(this)
 
         // Toolbar dengan tombol back
@@ -76,7 +80,16 @@ class RiwayatFormActivity : AppCompatActivity() {
         binding.btnSimpan.text = "Simpan Perubahan"
 
         lifecycleScope.launch {
-            val data = db.riwayatDao().cariById(id) ?: return@launch
+            val data = try {
+                db.riwayatDao().cariById(id, pemilik)
+            } catch (e: android.database.SQLException) {
+                null
+            }
+            if (data == null) {
+                Toast.makeText(this@RiwayatFormActivity, R.string.riwayat_gagal_akses, Toast.LENGTH_SHORT).show()
+                finish()
+                return@launch
+            }
             riwayatLama = data
             // false = jangan memfilter dropdown, supaya semua pilihan tetap muncul
             binding.actGerakan.setText(data.namaGerakan, false)
@@ -88,6 +101,7 @@ class RiwayatFormActivity : AppCompatActivity() {
 
     private fun simpan() {
         // Mode ubah tapi data lama belum selesai dimuat: tunggu dulu
+        if (pemilik != Sesi.pemilik(this)) { finish(); return }
         if (idUbah != -1 && riwayatLama == null) return
 
         val gerakan = binding.actGerakan.text.toString().trim()
@@ -112,6 +126,7 @@ class RiwayatFormActivity : AppCompatActivity() {
                     // Mode tambah: baris baru
                     db.riwayatDao().insert(
                         RiwayatEntity(
+                            pemilik = pemilik,
                             namaGerakan = gerakan,
                             jumlahSet = jumlahSet,
                             jumlahRep = jumlahRep,
@@ -120,15 +135,7 @@ class RiwayatFormActivity : AppCompatActivity() {
                     )
                     Toast.makeText(this@RiwayatFormActivity, "Catatan tersimpan", Toast.LENGTH_SHORT).show()
                 } else {
-                    // Mode ubah: salin data lama (id dan tanggal tetap), ganti isinya
-                    db.riwayatDao().update(
-                        lama.copy(
-                            namaGerakan = gerakan,
-                            jumlahSet = jumlahSet,
-                            jumlahRep = jumlahRep,
-                            catatan = catatan
-                        )
-                    )
+                    check(db.riwayatDao().update(lama.id, pemilik, gerakan, jumlahSet, jumlahRep, catatan) == 1)
                     Toast.makeText(this@RiwayatFormActivity, "Catatan diperbarui", Toast.LENGTH_SHORT).show()
                 }
                 finish()

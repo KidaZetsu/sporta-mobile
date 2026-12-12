@@ -1,5 +1,6 @@
 package com.example.sporta
 
+import com.example.sporta.data.Sesi
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -28,14 +29,9 @@ class SplashScreenActivity : AppCompatActivity() {
             insets
         }
 
-        val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
-
-            lifecycleScope.launch {
-                delay(2000) // simulasi pengambilan data selama 2 detik
-
-            // Kondisi jika isLogin bernilai true
-            val isLogin = sharedPref.getBoolean("isLogin", false)
-
+        lifecycleScope.launch {
+            delay(600)
+            val isLogin = Sesi.pemilik(this@SplashScreenActivity) != null
             val target = if (isLogin) {
                 BaseActivity::class.java
             } else {

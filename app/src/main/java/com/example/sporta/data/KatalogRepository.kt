@@ -1,5 +1,6 @@
 package com.example.sporta.data
 
+import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.example.sporta.BuildConfig
@@ -11,8 +12,6 @@ import com.example.sporta.R
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 
 data class Katalog(
     val gerakan: List<GerakanModel>,
@@ -25,24 +24,22 @@ object KatalogRepository {
     private val hasil = MutableLiveData(lokal)
     val katalog: LiveData<Katalog> = hasil
     private val mutex = Mutex()
-    private val api by lazy {
-        Retrofit.Builder()
-            .baseUrl(BuildConfig.SUPABASE_URL.trimEnd('/') + "/")
-            .addConverterFactory(GsonConverterFactory.create())
-            .build().create(KatalogApi::class.java)
-    }
+    private val api by lazy { Sesi.retrofit.create(KatalogApi::class.java) }
 
     // Dipanggil dari lifecycleScope di main thread. Retrofit suspend mengerjakan HTTP secara asinkron.
-    suspend fun muat() = mutex.withLock {
+    suspend fun muat(context: Context) = mutex.withLock {
         val key = BuildConfig.SUPABASE_KEY
         if (key.isEmpty() || BuildConfig.SUPABASE_URL.isEmpty()) {
             hasil.value = lokal
             return@withLock
         }
         hasil.value = try {
-            val gerakan = api.gerakan(key)
-            val program = api.program(key)
-            gabungkan(gerakan, program, api.urutan(key))
+            val auth = Sesi.authorization(context)
+            val gerakan = api.gerakan(auth)
+            val program = api.program(auth)
+            gabungkan(gerakan, program, api.urutan(auth))
+        } catch (e: SesiBerakhir) {
+            throw e
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
