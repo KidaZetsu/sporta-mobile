@@ -5,6 +5,6 @@
     <item
         android:id="@+id/action_tutorial"
         android:icon="@drawable/ic_info"
-        android:title="Tutorial"
+        android:title="@string/tutorial_sporta"
         app:showAsAction="ifRoom" />
 </menu>

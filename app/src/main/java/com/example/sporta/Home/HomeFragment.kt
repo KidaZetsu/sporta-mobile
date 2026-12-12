@@ -62,6 +62,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             b.kategori.removeAllViews()
             gerakan.flatMap { it.otot.split(",").map(String::trim) }.distinct().forEach { nama ->
                 b.kategori.addView(Chip(host).apply {
+                    setEnsureMinTouchTargetSize(true)
                     text = nama
                     setOnClickListener { host.bukaGerakan(nama) }
                 })

@@ -69,10 +69,10 @@
 
         <ImageView
             android:id="@+id/btnHapus"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="@dimen/target_sentuh"
+            android:layout_height="@dimen/target_sentuh"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Hapus catatan"
+            android:contentDescription="@string/hapus_catatan"
             android:padding="10dp"
             android:src="@drawable/ic_delete" />
     </LinearLayout>

@@ -2,11 +2,9 @@ package com.example.sporta
 
 import com.example.sporta.data.Sesi
 import android.content.Intent
+import com.example.sporta.ui.pasangInset
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.sporta.databinding.ActivitySplashScreenBinding
 import kotlinx.coroutines.delay
@@ -18,16 +16,11 @@ class SplashScreenActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
 
         binding = ActivitySplashScreenBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        pasangInset(binding.root, bilahGelap = true)
 
         lifecycleScope.launch {
             delay(600)

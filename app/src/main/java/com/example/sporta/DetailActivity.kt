@@ -1,11 +1,10 @@
 package com.example.sporta
 
 import android.content.Intent
+import com.example.sporta.ui.pasangInset
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.bumptech.glide.Glide
 import com.example.sporta.databinding.ActivityDetailBinding
 
@@ -31,11 +30,7 @@ class DetailActivity : AppCompatActivity() {
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        pasangInset(binding.root)
 
         // Ambil data kiriman dari GerakanFragment
         val nama = intent.getStringExtra("nama") ?: ""
@@ -59,8 +54,8 @@ class DetailActivity : AppCompatActivity() {
         binding.tvDetailDeskripsi.text = deskripsi
 
         val warna = when (level) {
-            "Pemula" -> R.color.level_pemula
-            "Menengah" -> R.color.level_menengah
+            "Pemula" -> R.color.level_pemula_teks
+            "Menengah" -> R.color.level_menengah_teks
             else -> R.color.level_mahir
         }
         binding.tvDetailLevel.setTextColor(ContextCompat.getColor(this, warna))
@@ -78,7 +73,7 @@ class DetailActivity : AppCompatActivity() {
         binding.btnPanduan.setOnClickListener {
             val intent = Intent(this, WebViewActivity::class.java)
             intent.putExtra("url", "https://www.google.com/search?q=cara+melakukan+$nama")
-            intent.putExtra("judul", "Panduan $nama")
+            intent.putExtra("judul", getString(R.string.panduan_nama, nama))
             startActivity(intent)
         }
 

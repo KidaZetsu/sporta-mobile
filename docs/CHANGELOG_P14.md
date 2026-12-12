@@ -207,3 +207,62 @@ Pemilik proyek sudah menguji login serta pemisahan riwayat akun dan Tamu pada M3
 - `app/src/main/res/values/strings.xml`
 - `app/src/test/java/com/example/sporta/LatihanM4Test.kt`
 - `docs/CHANGELOG_P14.md`
+
+## M5 — Poles interaksi dan aksesibilitas
+
+### Apa yang berubah
+
+- Pergantian tujuan navigasi memakai transisi alpha 140 ms. Transisi dilewati saat animasi sistem dimatikan. Setiap Activity menerapkan inset bilah sistem, cutout dan keyboard sekali pada akar layout sambil mempertahankan padding desain. Navigasi bawah memberi ruang bagi keyboard saat mencari gerakan.
+- Filter level dapat digeser mendatar. Header Gerakan dapat bergulir sehingga hasil pencarian mendapat lebih banyak ruang. Jumlah kolom kartu menyesuaikan lebar layar dan ukuran font. Deskripsi serta langkah detail program dapat digulir di antara tombol kembali dan ikuti.
+- Label tingkat pemula dan menengah memakai warna teks yang lebih gelap. Rasio kontras terhadap putih masing-masing 6,92:1 dan 6,72:1. Pada halaman tutorial oranye, teks charcoal memberi rasio 6,46:1. Nilai dihitung dari luminansi relatif warna resource.
+- Tombol hapus riwayat berukuran 48 × 48 dp dengan deskripsi yang menyebut nama gerakan. Target chip, tombol utama dan baris langkah latihan mendapat batas minimum. Tutorial dapat digulir dan menyediakan tombol Kembali, Lanjut dan Selesai beserta posisi halaman.
+- Label formulir, tutorial, dialog, notifikasi, deskripsi aksesibilitas dan format ringkasan dipusatkan di strings.xml. Isi katalog tetap berasal dari Supabase atau data bawaan. Struktur Room, pemilik catatan dan ID program tidak berubah.
+
+### Verifikasi
+
+- Build debug bersih berhasil. Tiga tes JUnit lulus, termasuk perhitungan streak dan urutan program offline. Pemeriksaan atribut teks UI pada XML tidak menemukan teks literal.
+- Pada emulator Android, build uji terpisah tanpa kunci Supabase berhasil menjalankan mode Tamu, tutorial 3 halaman, pencarian Plank, formulir 3 set × 8 repetisi, ringkasan 24 repetisi, batal hapus, ikuti program, dan Profil. Target hapus terukur 126 × 126 px pada 420 dpi (48 × 48 dp) dengan label “Hapus catatan Plank”. Pada lebar 320 dp dengan font 130%, keyboard muncul saat mencari Squat, hasil pencarian tepat 3 gerakan, dan tombol pada detail program dapat digunakan. Paket sementara dihapus dan pengaturan emulator dipulihkan. TalkBack, orientasi mendatar, dan alur login Supabase belum diuji ulang pada M5.
+
+### Pemeriksaan manual
+
+1. Bandingkan tab Gerakan saat keyboard terbuka dan tertutup, gunakan pencarian dan reset filter. Ulangi dengan ukuran teks besar.
+2. Dari detail gerakan, catat satu sesi uji lalu periksa ringkasan. Dengan TalkBack, fokuskan tombol hapus dan pastikan nama gerakan disebut. Gunakan Batal untuk mempertahankan data.
+3. Buka Panduan aplikasi dan baca ketiga halaman dengan tombol maupun geser. Lihat label Menengah di atas kartu putih dan teks pada halaman tutorial oranye.
+4. Buka program dengan urutan panjang dalam posisi mendatar. Pastikan deskripsi dan langkah dapat digulir serta tombol ikuti dapat dijangkau. Aktifkan opsi sistem untuk mengurangi animasi dan cek perpindahan tab.
+
+### File yang disentuh
+
+- `app/src/main/java/com/example/sporta/BaseActivity.kt`
+- `app/src/main/java/com/example/sporta/DetailActivity.kt`
+- `app/src/main/java/com/example/sporta/Home/HomeFragment.kt`
+- `app/src/main/java/com/example/sporta/Home/tutorial/TutorialHomeActivity.kt`
+- `app/src/main/java/com/example/sporta/Latihan/DaftarGerakanFragment.kt`
+- `app/src/main/java/com/example/sporta/Latihan/GerakanGridAdapter.kt`
+- `app/src/main/java/com/example/sporta/Latihan/ProgramAdapter.kt`
+- `app/src/main/java/com/example/sporta/LoginActivity.kt`
+- `app/src/main/java/com/example/sporta/Program/DetailProgramActivity.kt`
+- `app/src/main/java/com/example/sporta/Progress/ProgressFragment.kt`
+- `app/src/main/java/com/example/sporta/Progress/RiwayatAdapter.kt`
+- `app/src/main/java/com/example/sporta/Progress/RiwayatFormActivity.kt`
+- `app/src/main/java/com/example/sporta/SplashScreenActivity.kt`
+- `app/src/main/java/com/example/sporta/WebViewActivity.kt`
+- `app/src/main/java/com/example/sporta/ui/Insets.kt`
+- `app/src/main/res/animator/tab_keluar.xml`
+- `app/src/main/res/animator/tab_masuk.xml`
+- `app/src/main/res/layout/activity_detail_program.xml`
+- `app/src/main/res/layout/activity_riwayat_form.xml`
+- `app/src/main/res/layout/activity_tutorial_home.xml`
+- `app/src/main/res/layout/fragment_daftar_gerakan.xml`
+- `app/src/main/res/layout/fragment_tutorial1.xml`
+- `app/src/main/res/layout/fragment_tutorial2.xml`
+- `app/src/main/res/layout/fragment_tutorial3.xml`
+- `app/src/main/res/layout/item_gerakan_grid.xml`
+- `app/src/main/res/layout/item_langkah.xml`
+- `app/src/main/res/layout/item_program.xml`
+- `app/src/main/res/layout/item_riwayat.xml`
+- `app/src/main/res/menu/home_toolbar_menu.xml`
+- `app/src/main/res/values/colors.xml`
+- `app/src/main/res/values/dimens.xml`
+- `app/src/main/res/values/strings.xml`
+- `app/src/main/res/values/styles.xml`
+- `docs/CHANGELOG_P14.md`

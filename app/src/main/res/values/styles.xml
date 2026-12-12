@@ -17,6 +17,7 @@
         <item name="fontFamily">@font/inter_semibold</item>
         <item name="android:fontFamily">@font/inter_semibold</item>
         <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/target_sentuh</item>
         <item name="shapeAppearance">@style/ShapeAppearance.Sporta.Button</item>
     </style>
 </resources>

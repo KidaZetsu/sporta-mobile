@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.example.sporta.R
 import com.example.sporta.data.entity.RiwayatEntity
 import com.example.sporta.databinding.ItemRiwayatBinding
 import java.text.SimpleDateFormat
@@ -27,7 +28,7 @@ class RiwayatAdapter(
 ) : ListAdapter<RiwayatEntity, RiwayatAdapter.RiwayatViewHolder>(SelisihRiwayat) {
 
     // Format tanggal, dibuat sekali saja
-    private val formatTanggal = SimpleDateFormat("dd MMM yyyy, HH.mm", Locale("id", "ID"))
+    private val formatTanggal = SimpleDateFormat("dd MMM yyyy, HH.mm", Locale.forLanguageTag("id-ID"))
 
     inner class RiwayatViewHolder(val binding: ItemRiwayatBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -44,13 +45,14 @@ class RiwayatAdapter(
 
         with(holder.binding) {
             tvNama.text = riwayat.namaGerakan
-            tvTarget.text = "${riwayat.jumlahSet} set × ${riwayat.jumlahRep} rep"
+            tvTarget.text = root.context.getString(R.string.target_riwayat, riwayat.jumlahSet, riwayat.jumlahRep)
             tvTanggal.text = formatTanggal.format(Date(riwayat.tanggal))
 
             // Catatan opsional: disembunyikan kalau kosong
             tvCatatan.text = riwayat.catatan
             tvCatatan.visibility = if (riwayat.catatan.isBlank()) View.GONE else View.VISIBLE
 
+            btnHapus.contentDescription = root.context.getString(R.string.hapus_nama, riwayat.namaGerakan)
             btnHapus.setOnClickListener { onHapusClick(riwayat) }
             root.setOnClickListener { onItemClick(riwayat) }
         }

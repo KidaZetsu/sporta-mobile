@@ -3,12 +3,11 @@ package com.example.sporta.Progress
 import com.example.sporta.data.muatKatalogAktif
 import com.example.sporta.data.KatalogRepository
 import com.example.sporta.data.Sesi
+import com.example.sporta.ui.pasangInset
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.sporta.R
 import com.example.sporta.data.AppDatabase
@@ -42,11 +41,7 @@ class RiwayatFormActivity : AppCompatActivity() {
         binding = ActivityRiwayatFormBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        pasangInset(binding.root)
 
         pemilik = Sesi.pemilik(this) ?: run { finish(); return }
         db = AppDatabase.getInstance(this)
@@ -54,7 +49,7 @@ class RiwayatFormActivity : AppCompatActivity() {
         // Toolbar dengan tombol back
         setSupportActionBar(binding.toolbar)
         supportActionBar?.apply {
-            title = "Catat Latihan"
+            title = getString(R.string.form_toolbar)
             setDisplayHomeAsUpEnabled(true)
             setHomeAsUpIndicator(R.drawable.ic_arrow_back)
         }
@@ -78,9 +73,9 @@ class RiwayatFormActivity : AppCompatActivity() {
 
     // Mode ubah: ganti teks, lalu isi kolom dengan data lama dari database
     private fun siapkanModeUbah(id: Int) {
-        supportActionBar?.title = "Ubah Catatan"
-        binding.tvJudulForm.text = "Ubah sesi latihanmu"
-        binding.btnSimpan.text = "Simpan Perubahan"
+        supportActionBar?.title = getString(R.string.ubah_catatan)
+        binding.tvJudulForm.text = getString(R.string.ubah_sesi)
+        binding.btnSimpan.text = getString(R.string.simpan_perubahan)
 
         lifecycleScope.launch {
             val data = try {
@@ -113,9 +108,9 @@ class RiwayatFormActivity : AppCompatActivity() {
         val catatan = binding.etCatatan.text.toString().trim()
 
         // Validasi: tampilkan pesan di bawah kolom yang bermasalah
-        binding.tilGerakan.error = if (gerakan.isEmpty()) "Pilih gerakan dulu" else null
-        binding.tilSet.error = if (jumlahSet == null || jumlahSet < 1) "Minimal 1" else null
-        binding.tilRep.error = if (jumlahRep == null || jumlahRep < 1) "Minimal 1" else null
+        binding.tilGerakan.error = if (gerakan.isEmpty()) getString(R.string.pilih_gerakan_dulu) else null
+        binding.tilSet.error = if (jumlahSet == null || jumlahSet < 1) getString(R.string.minimal_satu) else null
+        binding.tilRep.error = if (jumlahRep == null || jumlahRep < 1) getString(R.string.minimal_satu) else null
 
         if (gerakan.isEmpty() || jumlahSet == null || jumlahSet < 1 ||
             jumlahRep == null || jumlahRep < 1
@@ -136,10 +131,10 @@ class RiwayatFormActivity : AppCompatActivity() {
                             catatan = catatan
                         )
                     )
-                    Toast.makeText(this@RiwayatFormActivity, "Catatan tersimpan", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@RiwayatFormActivity, getString(R.string.catatan_tersimpan), Toast.LENGTH_SHORT).show()
                 } else {
                     check(db.riwayatDao().update(lama.id, pemilik, gerakan, jumlahSet, jumlahRep, catatan) == 1)
-                    Toast.makeText(this@RiwayatFormActivity, "Catatan diperbarui", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@RiwayatFormActivity, getString(R.string.catatan_diperbarui), Toast.LENGTH_SHORT).show()
                 }
                 if (intent.hasExtra("namaGerakan")) {
                     startActivity(android.content.Intent(this@RiwayatFormActivity, com.example.sporta.BaseActivity::class.java)
@@ -149,7 +144,7 @@ class RiwayatFormActivity : AppCompatActivity() {
                 finish()
             } catch (e: Exception) {
                 binding.btnSimpan.isEnabled = true
-                Toast.makeText(this@RiwayatFormActivity, "Gagal menyimpan catatan", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@RiwayatFormActivity, getString(R.string.gagal_simpan), Toast.LENGTH_SHORT).show()
             }
         }
     }

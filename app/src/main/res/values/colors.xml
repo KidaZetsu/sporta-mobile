@@ -28,4 +28,6 @@
     <color name="tutorial_charcoal">@color/sporta_charcoal</color>
     <color name="dot_normal">#99FFFFFF</color>
     <color name="dot_selected">#FFFFFF</color>
+    <color name="level_pemula_teks">#176738</color>
+    <color name="level_menengah_teks">#805200</color>
 </resources>

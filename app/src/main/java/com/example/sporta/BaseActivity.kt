@@ -3,11 +3,9 @@ package com.example.sporta
 import com.example.sporta.data.muatKatalogAktif
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
+import com.example.sporta.ui.pasangInset
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import android.content.Intent
 import com.example.sporta.Latihan.DaftarGerakanFragment
@@ -28,15 +26,12 @@ class BaseActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
 
         binding = ActivityBaseBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0) // bottom = 0
-            insets
+        pasangInset(binding.root) { terlihat ->
+            binding.bottomNavView.visibility = if (terlihat) android.view.View.GONE else android.view.View.VISIBLE
         }
 
         if (savedInstanceState == null) replaceFragment(HomeFragment())
@@ -70,8 +65,11 @@ class BaseActivity : AppCompatActivity() {
     }
 
     private fun replaceFragment(fragment: Fragment) {
-        supportFragmentManager.beginTransaction()
-            .replace(binding.fragmentContainer.id, fragment)
+        val transaksi = supportFragmentManager.beginTransaction().setReorderingAllowed(true)
+        if (binding.fragmentContainer.childCount > 0 && android.animation.ValueAnimator.areAnimatorsEnabled()) {
+            transaksi.setCustomAnimations(R.animator.tab_masuk, R.animator.tab_keluar)
+        }
+        transaksi.replace(binding.fragmentContainer.id, fragment)
             // .addToBackStack(null) sengaja dinonaktifkan: saat Back langsung keluar aplikasi
             .commit()
     }

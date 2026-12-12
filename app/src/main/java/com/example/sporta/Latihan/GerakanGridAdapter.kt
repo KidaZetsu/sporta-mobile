@@ -50,8 +50,8 @@ class GerakanGridAdapter(
 
             // Warna level mengikuti colors.xml
             val warna = when (gerakan.level) {
-                "Pemula" -> R.color.level_pemula
-                "Menengah" -> R.color.level_menengah
+                "Pemula" -> R.color.level_pemula_teks
+                "Menengah" -> R.color.level_menengah_teks
                 else -> R.color.level_mahir
             }
             tvLevel.setTextColor(ContextCompat.getColor(root.context, warna))

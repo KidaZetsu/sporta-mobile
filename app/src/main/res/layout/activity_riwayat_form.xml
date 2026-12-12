@@ -39,7 +39,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/montserrat_bold"
-                android:text="Catat sesi latihanmu"
+                android:text="@string/form_judul"
                 android:textColor="@color/sporta_charcoal"
                 android:textSize="20sp" />
 
@@ -50,7 +50,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:hint="Gerakan"
+                android:hint="@string/nav_gerakan"
                 app:boxBackgroundColor="@color/white">
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
@@ -73,7 +73,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:hint="Jumlah set"
+                    android:hint="@string/form_set"
                     app:boxBackgroundColor="@color/white">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -91,7 +91,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:hint="Repetisi per set"
+                    android:hint="@string/form_rep"
                     app:boxBackgroundColor="@color/white">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -108,7 +108,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:hint="Catatan (opsional)"
+                android:hint="@string/form_catatan"
                 app:boxBackgroundColor="@color/white">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -127,7 +127,7 @@
                 android:layout_marginTop="24dp"
                 android:backgroundTint="@color/sporta_red"
                 android:fontFamily="@font/inter_semibold"
-                android:text="Simpan"
+                android:text="@string/simpan"
                 android:textColor="@color/white"
                 app:cornerRadius="12dp" />
         </LinearLayout>

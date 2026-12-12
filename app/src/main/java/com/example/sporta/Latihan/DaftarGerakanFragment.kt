@@ -35,7 +35,10 @@ class DaftarGerakanFragment : Fragment(R.layout.fragment_daftar_gerakan) {
 
         // 2. RecyclerView butuh LayoutManager DAN adapter
         binding.rvGerakan.apply {
-            layoutManager = GridLayoutManager(requireContext(), 2)
+            val config = resources.configuration
+            val lebarKartu = 154 * config.fontScale.coerceAtLeast(1f)
+            layoutManager = GridLayoutManager(requireContext(),
+                ((config.screenWidthDp - 20) / lebarKartu).toInt().coerceIn(1, 4))
             adapter = gerakanAdapter
         }
 

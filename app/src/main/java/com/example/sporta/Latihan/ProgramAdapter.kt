@@ -39,7 +39,7 @@ class ProgramAdapter(
 
         with(holder.binding) {
             tvNama.text = program.nama
-            tvInfo.text = "${program.durasi} · ${program.jumlahGerakan} gerakan"
+            tvInfo.text = context.getString(R.string.program_info, program.durasi, program.jumlahGerakan)
             tvDeskripsi.text = program.deskripsi
             tvLevel.text = program.level
 
@@ -47,8 +47,8 @@ class ProgramAdapter(
             val warnaLevel = ContextCompat.getColor(
                 context,
                 when (program.level) {
-                    "Pemula" -> R.color.level_pemula
-                    "Menengah" -> R.color.level_menengah
+                    "Pemula" -> R.color.level_pemula_teks
+                    "Menengah" -> R.color.level_menengah_teks
                     else -> R.color.level_mahir
                 }
             )

@@ -2,12 +2,11 @@ package com.example.sporta.Program
 
 import android.content.Context
 import android.content.Intent
+import com.example.sporta.ui.pasangInset
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -32,12 +31,7 @@ class DetailProgramActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val b = ActivityDetailProgramBinding.inflate(layoutInflater)
         setContentView(b.root)
-        val pad = b.root.paddingLeft
-        ViewCompat.setOnApplyWindowInsetsListener(b.root) { v, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(pad + bars.left, pad + bars.top, pad + bars.right, pad + bars.bottom)
-            insets
-        }
+        pasangInset(b.root)
         val id = intent.getLongExtra("programId", -1)
         b.kembali.setOnClickListener { finish() }
         b.langkah.layoutManager = LinearLayoutManager(this)

@@ -4,4 +4,5 @@
     <dimen name="sporta_space_small">8dp</dimen>
     <dimen name="sporta_space_screen">20dp</dimen>
     <dimen name="sporta_icon_size">24dp</dimen>
+    <dimen name="target_sentuh">48dp</dimen>
 </resources>

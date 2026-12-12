@@ -84,7 +84,7 @@
             android:layout_marginBottom="16dp"
             android:backgroundTint="@color/sporta_red"
             android:fontFamily="@font/inter_semibold"
-            android:text="Mulai"
+            android:text="@string/lihat_program"
             android:textColor="@color/white"
             app:cornerRadius="10dp"
             app:layout_constraintBottom_toBottomOf="parent"

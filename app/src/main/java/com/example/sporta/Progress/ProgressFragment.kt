@@ -108,9 +108,9 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
     // Dialog konfirmasi sebelum menghapus
     private fun konfirmasiHapus(riwayat: RiwayatEntity) {
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Hapus Catatan")
-            .setMessage("Yakin ingin menghapus catatan ${riwayat.namaGerakan}?")
-            .setPositiveButton("Ya") { _, _ ->
+            .setTitle(R.string.hapus_catatan)
+            .setMessage(getString(R.string.konfirmasi_hapus, riwayat.namaGerakan))
+            .setPositiveButton(R.string.hapus) { _, _ ->
                 viewLifecycleOwner.lifecycleScope.launch {
                     val pemilik = Sesi.pemilik(requireContext()) ?: return@launch
                     try {
@@ -122,7 +122,7 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
                     }
                 }
             }
-            .setNegativeButton("Batal", null)
+            .setNegativeButton(R.string.batal, null)
             .show()
     }
 
