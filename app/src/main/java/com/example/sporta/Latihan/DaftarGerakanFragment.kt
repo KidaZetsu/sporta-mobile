@@ -1,5 +1,6 @@
 package com.example.sporta.Latihan
 
+import com.example.sporta.data.KatalogRepository
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -50,13 +51,12 @@ class DaftarGerakanFragment : Fragment(R.layout.fragment_daftar_gerakan) {
             terapkanFilter()
         }
 
-        // 5. Tampilkan data awal
-        terapkanFilter()
+        KatalogRepository.katalog.observe(viewLifecycleOwner) { terapkanFilter() }
     }
 
     // Gabungkan filter level dan kata kunci, lalu kirim hasilnya ke adapter
     private fun terapkanFilter() {
-        val hasil = GerakanData.semua.filter { gerakan ->
+        val hasil = KatalogRepository.katalog.value?.gerakan.orEmpty().filter { gerakan ->
             val cocokLevel = levelDipilih == "Semua" || gerakan.level == levelDipilih
             val cocokKata = gerakan.nama.contains(kataKunci, ignoreCase = true) ||
                     gerakan.otot.contains(kataKunci, ignoreCase = true)

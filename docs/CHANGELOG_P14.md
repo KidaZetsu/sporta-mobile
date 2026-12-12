@@ -42,3 +42,45 @@
 3. Pada emulator uji tanpa catatan, masuk sebagai tamu dan buka Progress. Indikator muat dapat berlalu sangat cepat. Pastikan pesan kosong dan tombol tambah terlihat.
 4. Tambahkan catatan uji 3 set × 8 repetisi. Periksa ringkasan 1 sesi dan 24 repetisi. Buka kembali aplikasi, ubah jumlah repetisi menjadi 10, periksa total 30, lalu hapus hanya catatan uji itu. Pesan kosong harus muncul kembali pada database uji yang semula kosong.
 5. Untuk menguji kegagalan baca secara terkontrol, gunakan build debug uji dengan Flow DAO pengganti yang gagal pada pengamatan pertama dan mengembalikan daftar pada percobaan kedua. Pastikan pesan gagal serta tombol Coba lagi tampil, lalu daftar kembali setelah tombol ditekan. Mode pesawat tidak memicu kegagalan baca Room. Skenario simulasi ini belum dijalankan.
+
+## M2 — Katalog Supabase dan cadangan lokal
+
+Pemilik proyek melaporkan bahwa M1 sudah berhasil dibangun dan dijalankan di emulator sebelum pengerjaan M2.
+
+### Perubahan dan alur data
+
+1. Gradle membaca URL HTTPS dan publishable key dari `local.properties` bila tersedia. Nilai kosong atau tidak sesuai format menghasilkan konfigurasi offline. Konfigurasi lokal diabaikan Git. Retrofit 2.11.0 dan converter Gson dikelola melalui version catalog.
+2. Semua konsumen mengamati satu katalog dalam memori. Pada awal proses, katalog langsung berisi `GerakanData.semua` dan `ProgramData.semua`, sehingga daftar dan pilihan formulir segera tersedia. Saat aktivitas utama, Pusat Latihan, atau formulir mulai tampil, coroutine meminta penyegaran. Repository mengurutkan penyegaran yang berbarengan.
+3. Jika URL atau key kosong, repository memakai katalog lokal tanpa mengirim HTTP. Jika keduanya tersedia, Retrofit mengambil tabel `gerakan`, `program`, lalu `program_gerakan` melalui REST dengan header `apikey`. Ketiga hasil dipublikasikan bersama setelah pemetaan berhasil. Drawable dipilih dari `gambar_key`. Relasi dipasangkan lewat ID dan diurutkan oleh server melalui `order=urutan`. Gerakan berulang tetap tersimpan sebagai langkah terpisah.
+4. Bila koneksi gagal, server mengembalikan kode HTTP gagal, atau pemetaan data gagal, seluruh katalog kembali ke bawaan aplikasi. Toolbar memberi tahu pengguna sumber data. Membuka kembali aktivitas memicu percobaan baru. Salinan remote hanya tersimpan dalam memori.
+5. Tab Gerakan dan Program, daftar dan badge Pusat Latihan, serta dropdown Catatan Latihan memakai hasil yang sama. Detail gerakan menerima data item yang dipilih. Fitur ikuti program tetap berlaku selama sesi layar sebagaimana sebelumnya. Riwayat pengguna tetap tersimpan di Room. Daftar langkah remote sudah tersedia pada model untuk milestone layar detail.
+
+### File yang disentuh
+
+- `app/build.gradle.kts`
+- `app/src/main/java/com/example/sporta/BaseActivity.kt`
+- `app/src/main/java/com/example/sporta/Gerakan/GerakanFragment.kt`
+- `app/src/main/java/com/example/sporta/Latihan/DaftarGerakanFragment.kt`
+- `app/src/main/java/com/example/sporta/Latihan/LatihanActivity.kt`
+- `app/src/main/java/com/example/sporta/Latihan/ProgramLatihanFragment.kt`
+- `app/src/main/java/com/example/sporta/Latihan/ProgramModel.kt`
+- `app/src/main/java/com/example/sporta/Program/ProgramFragment.kt`
+- `app/src/main/java/com/example/sporta/Progress/RiwayatFormActivity.kt`
+- `app/src/main/java/com/example/sporta/data/KatalogApi.kt`
+- `app/src/main/java/com/example/sporta/data/KatalogRepository.kt`
+- `app/src/main/res/values/strings.xml`
+- `gradle/libs.versions.toml`
+- `docs/CHANGELOG_P14.md`
+
+### Verifikasi
+
+- Permintaan baca dari komputer dengan publishable key berhasil mendapatkan 12 gerakan, 6 program, dan 35 baris relasi dari Supabase. Jumlah relasi cocok dengan `jumlah_gerakan` untuk semua program. Ini menguji endpoint dan izin baca, sedangkan pengujian di emulator dilakukan terpisah.
+- Dua build bersih `gradlew.bat assembleDebug` berhasil membuat APK debug dari salinan sementara kode M2: satu dengan konfigurasi lokal, satu tanpa SUPABASE_URL dan SUPABASE_KEY (hanya sdk.dir, build Gradle offline). Build langsung di folder proyek ditolak lingkungan ini pada pemeriksaan izin direktori. Build inkremental setelah mengosongkan key sempat terkendala pemindahan berkas sementara; build bersih tanpa key berhasil. Aplikasi M2 belum dijalankan di emulator. Peralihan jaringan, respons 503 dan penyimpanan riwayat melalui UI masih perlu diuji.
+
+### Cara membuktikan sumber data di emulator
+
+1. Jalankan varian debug dengan internet aktif. Di Android Studio buka **App Inspection → Network Inspector** dan pilih proses `com.example.sporta`. Dengan inspector merekam, buka Pusat Latihan. Pastikan ada tiga GET ke `/rest/v1/gerakan`, `/rest/v1/program`, dan `/rest/v1/program_gerakan` dengan respons sukses. Cocokkan nama dari response body dengan nama di daftar dan pastikan subtitle menunjukkan **Katalog dari Supabase**. Untuk bukti laporan, ambil tangkapan layar path, status, dan daftar aplikasi tanpa menyertakan header key. Jumlah item saja tidak membedakan kedua sumber.
+2. Coba cari dan filter gerakan, lalu buka detailnya. Bandingkan nama pada navigasi bawah, tab Pusat Latihan, dan dropdown formulir catatan. Coba ikuti program, lalu berganti tab dan kembali.
+3. Aktifkan mode pesawat dan pastikan Wi-Fi emulator juga mati. Kembali ke Beranda lalu buka Pusat Latihan lagi. Setelah percobaan selesai, subtitle harus menyatakan katalog online tidak tersedia dan data lokal dipakai. Cek 12 gerakan, 6 program, gambar lokal serta detail. Tambah satu catatan uji dan pastikan tersimpan. Nyalakan internet dan buka kembali Pusat Latihan untuk melihat status Supabase kembali.
+4. Untuk uji tanpa key, kosongkan sementara hanya nilai `SUPABASE_KEY` di konfigurasi lokal, pertahankan `sdk.dir`, lalu build dan jalankan kembali. Status harus **Katalog lokal** dan Network Inspector tidak mencatat GET katalog. Pulihkan key dan build kembali setelah pengujian.
+5. Untuk menguji HTTP gagal tanpa mengubah database server, gunakan aturan respons Network Inspector pada build debug untuk mengembalikan 503 pada endpoint `program_gerakan`. Buka kembali Pusat Latihan dan pastikan seluruh katalog jatuh balik ke lokal meski dua GET pertama sukses. Nonaktifkan aturan setelah pengujian.

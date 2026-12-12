@@ -1,12 +1,23 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
 }
 
+val localConfig = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.isFile) file.inputStream().use { load(it) }
+}
+val catalogUrl = localConfig.getProperty("SUPABASE_URL", "").trim()
+val catalogKey = localConfig.getProperty("SUPABASE_KEY", "").trim()
+    .takeIf { it.matches(Regex("sb_publishable_[A-Za-z0-9_-]+")) }.orEmpty()
+
 android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
     namespace = "com.example.sporta"
     compileSdk {
@@ -14,6 +25,9 @@ android {
     }
 
     defaultConfig {
+        val httpsUrl = catalogUrl.takeIf { it.matches(Regex("https://[A-Za-z0-9.-]+/?")) }.orEmpty()
+        buildConfigField("String", "SUPABASE_URL", "\"" + httpsUrl + "\"")
+        buildConfigField("String", "SUPABASE_KEY", "\"" + catalogKey + "\"")
         applicationId = "com.example.sporta"
         minSdk = 29
         targetSdk = 37
@@ -37,6 +51,8 @@ android {
 }
 
 dependencies {
+    implementation(libs.retrofit.core)
+    implementation(libs.retrofit.gson)
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     implementation("androidx.gridlayout:gridlayout:1.0.0")
     implementation("androidx.viewpager2:viewpager2:1.1.0")

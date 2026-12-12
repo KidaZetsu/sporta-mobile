@@ -1,5 +1,8 @@
 package com.example.sporta.Latihan
 
+import com.example.sporta.data.KatalogRepository
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -12,6 +15,11 @@ import com.google.android.material.tabs.TabLayoutMediator
 class LatihanActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLatihanBinding
+
+    override fun onStart() {
+        super.onStart()
+        lifecycleScope.launch { KatalogRepository.muat() }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,14 +52,17 @@ class LatihanActivity : AppCompatActivity() {
         }.attach()
 
         // 3. Badge di tab
-        pasangBadge()
+        KatalogRepository.katalog.observe(this) { katalog ->
+            supportActionBar?.setSubtitle(katalog.status)
+            pasangBadge(katalog.gerakan.size, katalog.program.size)
+        }
     }
 
-    private fun pasangBadge() {
+    private fun pasangBadge(jumlahGerakan: Int, jumlahProgram: Int) {
         // Setiap tab diberi badge angka sesuai jumlah isinya
         val jumlah = listOf(
-            GerakanData.semua.size,
-            ProgramData.semua.size,
+            jumlahGerakan,
+            jumlahProgram,
             daftarTips.size
         )
         jumlah.forEachIndexed { index, angka ->

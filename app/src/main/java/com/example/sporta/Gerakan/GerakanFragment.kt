@@ -2,7 +2,7 @@ package com.example.sporta.Gerakan
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
+import com.example.sporta.data.KatalogRepository
 import com.google.android.material.chip.Chip
 import android.view.LayoutInflater
 import android.view.View
@@ -12,31 +12,12 @@ import androidx.fragment.app.Fragment
 import com.example.sporta.DetailActivity
 import com.example.sporta.R
 import com.example.sporta.databinding.FragmentGerakanBinding
-import com.google.android.material.snackbar.Snackbar
 
 class GerakanFragment : Fragment() {
 
     private var _binding: FragmentGerakanBinding? = null
     private val binding get() = _binding!!
 
-    private val daftarGerakan = listOf(
-        GerakanModel(
-            "Push Up Klasik", "Dada", "3 set × 12 rep", "Pemula", R.drawable.gerakan_pushup,
-            "Posisi tubuh lurus dengan tangan selebar bahu. Turunkan dada mendekati lantai, lalu dorong kembali ke atas. Jaga perut tetap kencang."
-        ),
-        GerakanModel(
-            "Diamond Push Up", "Dada, Lengan", "3 set × 10 rep", "Menengah", R.drawable.gerakan_diamond,
-            "Letakkan kedua tangan membentuk bentuk berlian di bawah dada. Variasi push up ini lebih menekan otot trisep."
-        ),
-        GerakanModel(
-            "Plank", "Perut", "3 set × 45 detik", "Pemula", R.drawable.gerakan_plank,
-            "Tahan tubuh lurus bertumpu pada siku dan ujung kaki. Jangan biarkan pinggul turun atau terangkat terlalu tinggi."
-        ),
-        GerakanModel(
-            "Pistol Squat", "Kaki", "3 set × 6 rep", "Mahir", R.drawable.gerakan_pistol,
-            "Squat satu kaki dengan kaki lainnya lurus ke depan. Butuh kekuatan kaki, keseimbangan, dan fleksibilitas yang baik."
-        )
-    )
     // Daftar yang sedang ditampilkan (berubah sesuai chip)
     private val daftarTampil = mutableListOf<GerakanModel>()
 
@@ -55,32 +36,22 @@ class GerakanFragment : Fragment() {
         (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
         (requireActivity() as AppCompatActivity).supportActionBar?.title = "Gerakan"
 
-        // Awalnya tampilkan semua gerakan
-        daftarTampil.clear()
-        daftarTampil.addAll(daftarGerakan)
-
-        // Custom adapter memakai daftarTampil
         val adapter = GerakanAdapter(requireContext(), daftarTampil)
         binding.listViewGerakan.adapter = adapter
-
-        // Filter dengan Chip
-        binding.chipGroupFilter.setOnCheckedStateChangeListener { group, checkedIds ->
-            val selectedChipId = checkedIds.firstOrNull()
-            val level = if (selectedChipId != null) {
-                group.findViewById<Chip>(selectedChipId).text.toString()
-            } else {
-                "Semua"
-            }
-
+        fun tampilkan(gerakan: List<GerakanModel>) {
+            val chip = binding.chipGroupFilter.findViewById<Chip>(binding.chipGroupFilter.checkedChipId)
+            val level = chip?.text?.toString()
             daftarTampil.clear()
-            if (level == "Semua") {
-                daftarTampil.addAll(daftarGerakan)
-            } else {
-                daftarTampil.addAll(daftarGerakan.filter { it.level == level })
-            }
+            daftarTampil.addAll(gerakan.filter { level == null || level == "Semua" || it.level == level })
             adapter.notifyDataSetChanged()
+        }
 
-            Toast.makeText(requireContext(), "Filter: $level", Toast.LENGTH_SHORT).show()
+        KatalogRepository.katalog.observe(viewLifecycleOwner) { katalog ->
+            binding.toolbar.setSubtitle(katalog.status)
+            tampilkan(katalog.gerakan)
+        }
+        binding.chipGroupFilter.setOnCheckedStateChangeListener { _, _ ->
+            KatalogRepository.katalog.value?.let { tampilkan(it.gerakan) }
         }
 
         // Klik item -> pindah ke DetailActivity membawa data

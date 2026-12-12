@@ -1,5 +1,6 @@
 package com.example.sporta.Latihan
 
+import com.example.sporta.data.KatalogRepository
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
@@ -16,7 +17,8 @@ class ProgramLatihanFragment : Fragment(R.layout.fragment_program_latihan) {
     private lateinit var programAdapter: ProgramAdapter
 
     // Daftar program yang sedang berlaku (status diikuti ada di sini)
-    private var daftarProgram = ProgramData.semua
+    private var daftarProgram = emptyList<ProgramModel>()
+    private val diikuti = mutableSetOf<String>()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -30,13 +32,17 @@ class ProgramLatihanFragment : Fragment(R.layout.fragment_program_latihan) {
             adapter = programAdapter
         }
 
-        tampilkanDaftar()
+        KatalogRepository.katalog.observe(viewLifecycleOwner) { katalog ->
+            daftarProgram = katalog.program.map { it.copy(diikuti = it.nama in diikuti) }
+            tampilkanDaftar()
+        }
     }
 
     // Balik status diikuti pada program yang dipilih
     private fun ubahStatus(program: ProgramModel) {
         // copy() membuat objek baru dengan satu field berbeda,
         // supaya DiffUtil bisa mendeteksi perubahan
+        if (program.diikuti) diikuti.remove(program.nama) else diikuti.add(program.nama)
         daftarProgram = daftarProgram.map {
             if (it.nama == program.nama) it.copy(diikuti = !it.diikuti) else it
         }

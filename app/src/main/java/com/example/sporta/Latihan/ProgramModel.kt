@@ -1,12 +1,15 @@
 package com.example.sporta.Latihan
 
+import com.example.sporta.Gerakan.GerakanModel
+
 data class ProgramModel(
     val nama: String,
     val durasi: String,
     val level: String,
     val jumlahGerakan: Int,
     val deskripsi: String,
-    val diikuti: Boolean = false
+    val diikuti: Boolean = false,
+    val gerakanBerurutan: List<GerakanModel> = emptyList()
 )
 
 // Sumber data program latihan

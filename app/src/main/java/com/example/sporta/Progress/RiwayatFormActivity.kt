@@ -1,5 +1,6 @@
 package com.example.sporta.Progress
 
+import com.example.sporta.data.KatalogRepository
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Toast
@@ -7,7 +8,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import com.example.sporta.Latihan.GerakanData
 import com.example.sporta.R
 import com.example.sporta.data.AppDatabase
 import com.example.sporta.data.entity.RiwayatEntity
@@ -28,6 +28,11 @@ class RiwayatFormActivity : AppCompatActivity() {
     private var idUbah = -1
     // Catatan lama yang dimuat dari database (hanya terisi di mode ubah)
     private var riwayatLama: RiwayatEntity? = null
+
+    override fun onStart() {
+        super.onStart()
+        lifecycleScope.launch { KatalogRepository.muat() }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,11 +55,12 @@ class RiwayatFormActivity : AppCompatActivity() {
             setHomeAsUpIndicator(R.drawable.ic_arrow_back)
         }
 
-        // Dropdown gerakan diambil dari data Pusat Latihan
-        val namaGerakan = GerakanData.semua.map { it.nama }
-        binding.actGerakan.setAdapter(
-            ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, namaGerakan)
-        )
+        KatalogRepository.katalog.observe(this) { katalog ->
+            supportActionBar?.setSubtitle(katalog.status)
+            binding.actGerakan.setAdapter(ArrayAdapter(
+                this, android.R.layout.simple_dropdown_item_1line, katalog.gerakan.map { it.nama }
+            ))
+        }
 
         // Kalau ada id di Intent, berarti mode ubah
         idUbah = intent.getIntExtra(EXTRA_ID, -1)

@@ -1,5 +1,8 @@
 package com.example.sporta
 
+import com.example.sporta.data.KatalogRepository
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -15,6 +18,11 @@ import com.example.sporta.databinding.ActivityBaseBinding
 class BaseActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityBaseBinding
+
+    override fun onStart() {
+        super.onStart()
+        lifecycleScope.launch { KatalogRepository.muat() }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

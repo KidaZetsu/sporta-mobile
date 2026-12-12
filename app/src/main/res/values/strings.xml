@@ -12,4 +12,8 @@
     <string name="coba_lagi">Coba lagi</string>
     <string name="tambah_catatan">Tambah catatan</string>
     <string name="ringkasan_riwayat">%1$d sesi tercatat · %2$d repetisi total</string>
+    <string name="katalog_lokal">Katalog lokal</string>
+    <string name="katalog_supabase">Katalog dari Supabase</string>
+    <string name="katalog_gagal">Katalog online tidak tersedia · memakai data lokal</string>
+    <string name="katalog_info_program">%1$s · %2$s · %3$d gerakan</string>
 </resources>
