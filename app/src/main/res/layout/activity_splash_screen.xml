@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/sporta_red"
+    android:background="@color/sporta_charcoal"
     tools:context=".SplashScreenActivity">
 
     <!-- Lingkaran putih tempat logo -->
@@ -28,7 +28,7 @@
             android:layout_width="72dp"
             android:layout_height="94dp"
             android:layout_gravity="center"
-            android:contentDescription="Logo Sporta"
+            android:importantForAccessibility="no"
             android:scaleType="fitCenter"
             android:src="@drawable/logo_sporta" />
     </com.google.android.material.card.MaterialCardView>
@@ -66,7 +66,7 @@
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:layout_marginBottom="24dp"
-        android:indeterminateTint="@color/white"
+        android:indeterminateTint="@color/sporta_orange"
         app:layout_constraintBottom_toTopOf="@+id/tvVersion"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

@@ -44,4 +44,59 @@
     <string name="auth_guest_note">Catatan tamu tersimpan di perangkat ini dan terpisah dari catatan akun.</string>
     <string name="riwayat_gagal_akses">Catatan tidak tersedia untuk sesi ini.</string>
     <string name="riwayat_hapus_gagal">Gagal menghapus catatan. Coba lagi.</string>
+    <string name="nav_profil">Profil</string>
+    <string name="statistik_latihan">%1$d sesi · %2$d repetisi · %3$d hari beruntun</string>
+    <string name="streak_hari">%1$d hari beruntun</string>
+    <string name="catat_ini">Catat latihan ini</string>
+    <string name="panduan_online">Panduan online</string>
+    <string name="semua_otot">Semua otot</string>
+    <string name="reset_filter">Reset filter</string>
+    <string name="jumlah_gerakan">%1$d gerakan</string>
+    <string name="program_ringkas">%1$s · %2$d program diikuti</string>
+    <string name="lihat_program">Lihat program</string>
+    <string name="sedang_diikuti">Sedang diikuti</string>
+    <string name="kembali">Kembali</string>
+    <string name="urutan_latihan">Urutan latihan</string>
+    <string name="ikuti_program">Ikuti program</string>
+    <string name="berhenti_program">Berhenti mengikuti</string>
+    <string name="program_tidak_tersedia">Program tidak tersedia di katalog ini</string>
+    <string name="nomor_gerakan">%1$d. %2$s</string>
+    <string name="pilih_gerakan">Pilih gerakan</string>
+    <string name="lanjut_program">Lanjutkan %1$s</string>
+    <string name="fokus_otot">Pilih fokus otot</string>
+    <string name="rekomendasi_judul">Rekomendasi hari ini</string>
+    <string name="rekomendasi_info">%1$s · %2$s</string>
+    <string name="tutorial_sporta">Panduan aplikasi</string>
+    <string name="mode_tamu">Mode tamu</string>
+    <string name="akun_sporta">Akun Sporta</string>
+    <string name="riwayat_perangkat">Catatan latihan akun ini tersimpan di perangkat ini.</string>
+    <string name="masuk_daftar">Masuk atau daftar</string>
+    <string name="keluar">Keluar</string>
+    <string name="konfirmasi_keluar">Keluar dari akun Sporta di perangkat ini?</string>
+    <string name="langkah_gerakan">Cara melakukan gerakan</string>
+    <string name="m4_otot">Otot: %1$s</string>
+    <string name="m4_target">Target: %1$s</string>
+    <string-array name="judul_tips">
+        <item>Pemanasan dulu</item>
+        <item>Atur napasmu</item>
+        <item>Bentuk di atas jumlah</item>
+        <item>Beri jeda antar set</item>
+        <item>Cukupi minum</item>
+    </string-array>
+    <string-array name="isi_tips">
+        <item>Lakukan pemanasan 5 menit sebelum latihan: putar bahu, putar pinggul, dan peregangan ringan.</item>
+        <item>Hembuskan napas saat mendorong atau mengangkat, dan tarik napas saat kembali ke posisi awal.</item>
+        <item>Gerakan yang benar dengan repetisi sedikit lebih baik daripada banyak tetapi asal-asalan.</item>
+        <item>Istirahat 30 sampai 60 detik di antara set supaya tenaga pulih dan bentuk gerakan tetap terjaga.</item>
+        <item>Minum air putih sebelum, saat, dan sesudah latihan agar tubuh tidak mudah lelah.</item>
+    </string-array>
+    <string name="m4_semua">Semua</string>
+    <string name="m4_pemula">Pemula</string>
+    <string name="m4_menengah">Menengah</string>
+    <string name="m4_mahir">Mahir</string>
+    <string name="m4_cari">Cari gerakan atau otot</string>
+    <string name="m4_tidak_ada">Gerakan tidak ditemukan</string>
+    <string name="m4_foto">Foto gerakan</string>
+    <string name="m4_daftar_judul">Buat akun Sporta</string>
+    <string name="m4_daftar_info">Pakai email untuk menyimpan sesi akunmu di perangkat ini.</string>
 </resources>

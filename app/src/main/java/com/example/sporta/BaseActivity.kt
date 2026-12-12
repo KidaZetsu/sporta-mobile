@@ -9,9 +9,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
-import com.example.sporta.Gerakan.GerakanFragment
+import android.content.Intent
+import com.example.sporta.Latihan.DaftarGerakanFragment
 import com.example.sporta.Home.HomeFragment
-import com.example.sporta.Program.ProgramFragment
+import com.example.sporta.Latihan.ProgramLatihanFragment
+import com.example.sporta.Profil.ProfilFragment
 import com.example.sporta.Progress.ProgressFragment
 import com.example.sporta.databinding.ActivityBaseBinding
 
@@ -37,30 +39,34 @@ class BaseActivity : AppCompatActivity() {
             insets
         }
 
-        // HomeFragment sebagai fragment default
-        replaceFragment(HomeFragment())
-
-        binding.bottomNavView.setOnItemSelectedListener {
-            when (it.itemId) {
-                R.id.home -> {
-                    replaceFragment(HomeFragment())
-                    true
-                }
-                R.id.gerakan -> {
-                    replaceFragment(GerakanFragment())
-                    true
-                }
-                R.id.progress -> {
-                    replaceFragment(ProgressFragment())
-                    true
-                }
-                R.id.program -> {
-                    replaceFragment(ProgramFragment())
-                    true
-                }
-                else -> false // false jika item tidak dikenal
+        if (savedInstanceState == null) replaceFragment(HomeFragment())
+        binding.bottomNavView.setOnItemSelectedListener { item ->
+            val layar = when (item.itemId) {
+                R.id.home -> HomeFragment()
+                R.id.gerakan -> DaftarGerakanFragment()
+                R.id.program -> ProgramLatihanFragment()
+                R.id.progress -> ProgressFragment()
+                R.id.profil -> ProfilFragment()
+                else -> return@setOnItemSelectedListener false
             }
+            replaceFragment(layar)
+            true
         }
+        if (savedInstanceState == null) bukaTujuan(intent)
+    }
+
+    fun bukaGerakan(otot: String? = null) {
+        supportFragmentManager.setFragmentResult("filterOtot", Bundle().apply { putString("otot", otot) })
+        binding.bottomNavView.selectedItemId = R.id.gerakan
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        bukaTujuan(intent)
+    }
+
+    private fun bukaTujuan(intent: Intent) {
+        if (intent.getBooleanExtra("bukaProgress", false)) binding.bottomNavView.selectedItemId = R.id.progress
     }
 
     private fun replaceFragment(fragment: Fragment) {

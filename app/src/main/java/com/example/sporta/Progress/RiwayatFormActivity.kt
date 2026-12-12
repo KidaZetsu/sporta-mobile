@@ -69,6 +69,9 @@ class RiwayatFormActivity : AppCompatActivity() {
         // Kalau ada id di Intent, berarti mode ubah
         idUbah = intent.getIntExtra(EXTRA_ID, -1)
         if (idUbah != -1) siapkanModeUbah(idUbah)
+        else if (savedInstanceState == null) intent.getStringExtra("namaGerakan")?.let {
+            binding.actGerakan.setText(it, false)
+        }
 
         binding.btnSimpan.setOnClickListener { simpan() }
     }
@@ -137,6 +140,11 @@ class RiwayatFormActivity : AppCompatActivity() {
                 } else {
                     check(db.riwayatDao().update(lama.id, pemilik, gerakan, jumlahSet, jumlahRep, catatan) == 1)
                     Toast.makeText(this@RiwayatFormActivity, "Catatan diperbarui", Toast.LENGTH_SHORT).show()
+                }
+                if (intent.hasExtra("namaGerakan")) {
+                    startActivity(android.content.Intent(this@RiwayatFormActivity, com.example.sporta.BaseActivity::class.java)
+                        .addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                        .putExtra("bukaProgress", true))
                 }
                 finish()
             } catch (e: Exception) {

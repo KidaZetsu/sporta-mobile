@@ -80,12 +80,14 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
                         riwayatAdapter.submitList(daftar)
                         if (daftar.isEmpty()) {
                             tampilkanStatus(R.string.riwayat_empty)
+                            binding.tvRingkasan.isVisible = true
+                            binding.tvRingkasan.text = getString(R.string.statistik_latihan, 0, 0, 0)
                         } else {
                             binding.statusRiwayat.root.isVisible = false
                             binding.rvRiwayat.isVisible = true
                             binding.tvRingkasan.isVisible = true
                             val totalRep = daftar.sumOf { it.jumlahSet * it.jumlahRep }
-                            binding.tvRingkasan.text = getString(R.string.ringkasan_riwayat, daftar.size, totalRep)
+                            binding.tvRingkasan.text = getString(R.string.statistik_latihan, daftar.size, totalRep, streak(daftar))
                         }
                     }
             }

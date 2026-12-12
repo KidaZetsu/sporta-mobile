@@ -133,3 +133,77 @@ Pemilik proyek melaporkan M2 sudah berjalan di emulator sebelum M3 dimulai.
 3. Keluar lalu masuk sebagai akun B atau Tamu. Periksa catatan A tidak muncul. Ubah catatan uji milik B atau Tamu. Masuk kembali sebagai A; pastikan riwayat A utuh. Pada mode Tamu, cek lagi catatan dari versi M2.
 4. Coba alamat email salah format, kata sandi kosong, kredensial salah, dan jaringan terputus. Pastikan pesan dapat dipahami, tombol dapat digunakan kembali, serta pilihan Tamu berfungsi offline. Pada akun yang sudah masuk, periksa katalog online dan fallback lokal.
 5. Untuk memeriksa pembaruan sesi, buka kembali aplikasi setelah masa berlaku token akses. Pastikan katalog kembali online dan pemilik riwayat tetap sama. Gunakan email uji dan sembunyikan kata sandi/token pada bukti laporan.
+
+## M4 — Navigasi dan layar latihan
+
+Pemilik proyek sudah menguji login serta pemisahan riwayat akun dan Tamu pada M3 di emulator.
+
+### Perubahan dan keputusan
+
+- Lima tujuan navigasi bawah: Beranda, Gerakan, Program, Progress, Profil. Daftar Gerakan dan Program memakai RecyclerView. Layar Pusat Latihan lama, daftar duplikat dan adapter pendukungnya dilepas; tips dan akses tutorial tersedia di Beranda.
+- Beranda menyapa pengguna aktif, membaca tanggal latihan dari Room, menampilkan fokus otot dari katalog, rekomendasi gerakan dan tips harian. Tombol utama membuka daftar gerakan atau program yang diikuti. Jika beberapa program diikuti, Beranda menampilkan yang pertama menurut urutan katalog.
+- Gerakan menggabungkan pencarian nama/otot, pilihan level, dan filter otot. Hasil kosong menyediakan reset. Detail dibuka sebagai Activity sehingga kembali dari detail membawa pengguna ke daftar. Tombol Catat latihan ini mengisi nama di formulir. Setelah simpan, aplikasi menampilkan ringkasan dan catatan di Progress.
+- Detail Program memakai ID program dan menampilkan urutan langkah Supabase, termasuk pengulangan. Data bawaan memuat salinan 35 langkah awal untuk enam program, diperiksa terhadap isi server menurut program_id dan urutan. Dalam mode lokal aplikasi memakai salinan awal ini. Setiap langkah dapat dibuka untuk melihat detail gerakan.
+- Pilihan ikuti/berhenti disimpan dalam preferensi perangkat berdasarkan ID pemilik sesi dan ID program. Catatan latihan tetap memakai Room versi 2. Streak memakai tanggal kalender perangkat, menghitung satu hari sekali dan tetap aktif jika latihan terakhir kemarin. Jeda sehari penuh sebelum kemarin memutus rangkaian.
+- Profil memuat nama, status akun atau tamu, dan aksi sesi. Tamu bisa membuka Masuk/Daftar dan melihat keterangan tentang penyimpanan lokal. Splash memakai charcoal dan aksen oranye. Judul dan instruksi formulir masuk/daftar mengikuti mode.
+
+### Verifikasi
+
+- Seluruh 35 langkah cadangan dibandingkan satu per satu dengan hasil REST Supabase. Keenam urutan cocok.
+- Build bersih assembleDebug berhasil menghasilkan APK dari salinan sementara sumber M4. Gradle testDebugUnitTest terkendala izin mengganti nama berkas laporan. Ketiga tes dijalankan langsung melalui JUnitCore menggunakan hasil kompilasi yang sama dan semuanya lulus (dua tes M4 dan satu tes bawaan).
+- ADB tidak mendeteksi emulator aktif. Tampilan aktual, interaksi, rotasi dan seluruh alur pengguna M4 belum diverifikasi pada perangkat.
+
+### Pemeriksaan di emulator
+
+1. Masuk sebagai Tamu. Dari Beranda ketuk Dada. Pastikan filter otot aktif, lalu kombinasikan dengan level dan kata kunci. Coba pencarian tanpa hasil dan gunakan Reset filter.
+2. Buka detail lalu kembali; cek pencarian dan posisi daftar. Buka lagi, tekan Catat latihan ini, periksa nama, isi set dan repetisi, lalu simpan. Progress harus membuka catatan milik sesi tersebut. Dua sesi hari ini hanya menambah satu hari streak.
+3. Periksa program Perut Baja online. Urutannya Plank, Side Plank, Plank Angkat Kaki, Plank. Ikuti program, kembali ke Beranda, buka lewat tombol Lanjutkan dan restart aplikasi. Aktifkan mode pesawat dengan Wi-Fi mati, buka ulang aplikasi; urutan awal dan foto lokal tetap tersedia.
+4. Buka Profil sebagai Tamu, lalu masuk dengan akun uji. Pastikan program yang diikuti dan riwayat Tamu terpisah dari akun. Ikuti dan berhenti dari program melalui detail. Cek pula tambah/ubah/hapus catatan dan logout dari Profil.
+5. Periksa kelima label navigasi, daftar program panjang, keyboard saat memfilter dan saat mendaftar, serta ukuran teks di layar kecil sebelum mengambil screenshot laporan.
+
+### File yang disentuh
+
+- `app/src/main/AndroidManifest.xml`
+- `app/src/main/java/com/example/sporta/BaseActivity.kt`
+- `app/src/main/java/com/example/sporta/DetailActivity.kt`
+- `app/src/main/java/com/example/sporta/Gerakan/GerakanAdapter.kt`
+- `app/src/main/java/com/example/sporta/Gerakan/GerakanFragment.kt`
+- `app/src/main/java/com/example/sporta/Home/HomeFragment.kt`
+- `app/src/main/java/com/example/sporta/Latihan/DaftarGerakanFragment.kt`
+- `app/src/main/java/com/example/sporta/Latihan/LatihanActivity.kt`
+- `app/src/main/java/com/example/sporta/Latihan/LatihanTabsAdapter.kt`
+- `app/src/main/java/com/example/sporta/Latihan/ProgramAdapter.kt`
+- `app/src/main/java/com/example/sporta/Latihan/ProgramLatihanFragment.kt`
+- `app/src/main/java/com/example/sporta/Latihan/ProgramModel.kt`
+- `app/src/main/java/com/example/sporta/Latihan/TipsFragment.kt`
+- `app/src/main/java/com/example/sporta/LoginActivity.kt`
+- `app/src/main/java/com/example/sporta/Profil/ProfilFragment.kt`
+- `app/src/main/java/com/example/sporta/Program/DetailProgramActivity.kt`
+- `app/src/main/java/com/example/sporta/Program/ProgramFragment.kt`
+- `app/src/main/java/com/example/sporta/Progress/ProgressFragment.kt`
+- `app/src/main/java/com/example/sporta/Progress/RiwayatFormActivity.kt`
+- `app/src/main/java/com/example/sporta/Progress/Streak.kt`
+- `app/src/main/java/com/example/sporta/data/KatalogRepository.kt`
+- `app/src/main/java/com/example/sporta/data/ProgramDiikuti.kt`
+- `app/src/main/res/drawable/bg_hero_sporta.xml`
+- `app/src/main/res/drawable/ic_profil.xml`
+- `app/src/main/res/layout/activity_base.xml`
+- `app/src/main/res/layout/activity_detail.xml`
+- `app/src/main/res/layout/activity_detail_program.xml`
+- `app/src/main/res/layout/activity_latihan.xml`
+- `app/src/main/res/layout/activity_login.xml`
+- `app/src/main/res/layout/activity_splash_screen.xml`
+- `app/src/main/res/layout/fragment_daftar_gerakan.xml`
+- `app/src/main/res/layout/fragment_gerakan.xml`
+- `app/src/main/res/layout/fragment_home.xml`
+- `app/src/main/res/layout/fragment_profil.xml`
+- `app/src/main/res/layout/fragment_program.xml`
+- `app/src/main/res/layout/fragment_program_latihan.xml`
+- `app/src/main/res/layout/fragment_tips.xml`
+- `app/src/main/res/layout/item_gerakan.xml`
+- `app/src/main/res/layout/item_langkah.xml`
+- `app/src/main/res/layout/item_tip.xml`
+- `app/src/main/res/menu/bottom_nav_menu.xml`
+- `app/src/main/res/values/strings.xml`
+- `app/src/test/java/com/example/sporta/LatihanM4Test.kt`
+- `docs/CHANGELOG_P14.md`

@@ -7,6 +7,25 @@
     android:background="@color/sporta_background"
     android:orientation="vertical">
 
+<TextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:textSize="24sp"
+    android:fontFamily="@font/montserrat_bold"
+    android:textColor="@color/sporta_charcoal"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="12dp"
+    android:text="@string/nav_gerakan" />
+<TextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/sumber"
+    android:textSize="13sp"
+    android:fontFamily="@font/inter_regular"
+    android:textColor="@color/sporta_text_secondary"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp" />
     <!-- Kolom pencarian -->
     <com.google.android.material.textfield.TextInputLayout
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -15,7 +34,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="16dp"
-        android:hint="Cari gerakan atau otot"
+        android:hint="@string/m4_cari"
         app:boxBackgroundColor="@color/white"
         app:endIconMode="clear_text">
 
@@ -41,28 +60,45 @@
             style="@style/Widget.MaterialComponents.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:id="@+id/chipSemua"
             android:checked="true"
-            android:text="Semua" />
+            android:text="@string/m4_semua" />
 
         <com.google.android.material.chip.Chip
             style="@style/Widget.MaterialComponents.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Pemula" />
+            android:id="@+id/chipPemula"
+            android:text="@string/m4_pemula" />
 
         <com.google.android.material.chip.Chip
             style="@style/Widget.MaterialComponents.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Menengah" />
+            android:id="@+id/chipMenengah"
+            android:text="@string/m4_menengah" />
 
         <com.google.android.material.chip.Chip
             style="@style/Widget.MaterialComponents.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Mahir" />
+            android:id="@+id/chipMahir"
+            android:text="@string/m4_mahir" />
     </com.google.android.material.chip.ChipGroup>
 
+<Spinner
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:id="@+id/otot"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:contentDescription="@string/semua_otot" />
+<com.google.android.material.button.MaterialButton
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="@style/Widget.Material3.Button.OutlinedButton"
+    android:id="@+id/reset"
+    android:text="@string/reset_filter" />
     <!-- Jumlah hasil -->
     <TextView
         android:id="@+id/tvJumlah"
@@ -94,7 +130,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:fontFamily="@font/inter_medium"
-            android:text="Gerakan tidak ditemukan"
+            android:text="@string/m4_tidak_ada"
             android:textColor="@color/sporta_text_secondary"
             android:textSize="15sp"
             android:visibility="gone" />

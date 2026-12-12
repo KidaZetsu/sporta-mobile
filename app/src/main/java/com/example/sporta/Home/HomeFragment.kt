@@ -1,104 +1,71 @@
 package com.example.sporta.Home
 
-import com.example.sporta.data.Sesi
 import android.content.Intent
 import android.os.Bundle
-import com.example.sporta.Latihan.LatihanActivity
-import android.view.LayoutInflater
 import android.view.View
-import android.widget.Toast
-import android.view.ViewGroup
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import android.view.Menu
-import android.view.MenuInflater
-import android.view.MenuItem
-import androidx.core.view.MenuProvider
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.example.sporta.BaseActivity
+import com.example.sporta.DetailActivity
 import com.example.sporta.Home.tutorial.TutorialHomeActivity
+import com.example.sporta.Program.DetailProgramActivity
+import com.example.sporta.Progress.streak
 import com.example.sporta.R
-import com.example.sporta.LoginActivity
+import com.example.sporta.data.AppDatabase
+import com.example.sporta.data.KatalogRepository
+import com.example.sporta.data.ProgramDiikuti
+import com.example.sporta.data.Sesi
 import com.example.sporta.databinding.FragmentHomeBinding
+import com.google.android.material.chip.Chip
+import java.time.LocalDate
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.launch
 
-class HomeFragment : Fragment() {
-
-    private var _binding: FragmentHomeBinding? = null
-    private val binding get() = _binding!!
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentHomeBinding.inflate(inflater, container, false)
-        return binding.root
-    }
-
+class HomeFragment : Fragment(R.layout.fragment_home) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-
-        // Toolbar
-        (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
-        (requireActivity() as AppCompatActivity).supportActionBar?.apply {
-            title = "Sporta"
-            subtitle = "Beranda"
-        }
-
-        // Option menu di Toolbar: tombol Info membuka tutorial
-        requireActivity().addMenuProvider(object : MenuProvider {
-
-            override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-                menuInflater.inflate(R.menu.home_toolbar_menu, menu)
-            }
-
-            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-                return when (menuItem.itemId) {
-                    R.id.action_tutorial -> {
-                        startActivity(Intent(requireContext(), TutorialHomeActivity::class.java))
-                        true
-                    }
-                    else -> false
-                }
-            }
-        }, viewLifecycleOwner, Lifecycle.State.RESUMED)
-
-        binding.tvWelcome.text = getString(R.string.auth_sapaan, Sesi.nama(requireContext()))
-        if (Sesi.pemilik(requireContext()) == Sesi.TAMU) binding.tvGuestNote.visibility = View.VISIBLE
-
-        // Logout dengan konfirmasi
-        binding.btnLogout.setOnClickListener {
-            AlertDialog.Builder(requireContext())
-                .setTitle("Logout")
-                .setMessage("Apakah Anda yakin ingin keluar?")
-                .setPositiveButton("Ya") { dialog, _ ->
-                    Sesi.keluar(requireContext())
-                    dialog.dismiss()
-
-                    val intent = Intent(requireContext(), LoginActivity::class.java)
-                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    startActivity(intent)
-                }
-                .setNegativeButton("Batal") { dialog, _ -> dialog.dismiss() }
-                .show()
-        }
-        // Menu kategori (GridLayout)
-        val tombolKategori = listOf(
-            binding.btnDada, binding.btnPerut, binding.btnKaki,
-            binding.btnLengan, binding.btnFullBody, binding.btnPeregangan
-        )
-        tombolKategori.forEach { tombol ->
-            tombol.setOnClickListener {
-                Toast.makeText(requireContext(), "Kategori: ${tombol.text}", Toast.LENGTH_SHORT).show()
+        val b = FragmentHomeBinding.bind(view)
+        val host = requireActivity() as BaseActivity
+        val pemilik = Sesi.pemilik(host) ?: return
+        b.sapaan.text = getString(R.string.auth_sapaan, Sesi.nama(host))
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                AppDatabase.getInstance(host).riwayatDao().semuaRiwayat(pemilik)
+                    .catch { b.streak.setText(R.string.riwayat_error) }
+                    .collect { b.streak.text = getString(R.string.streak_hari, streak(it)) }
             }
         }
-        // Tombol Pusat Latihan -> halaman bertab
-        binding.btnLatihan.setOnClickListener {
-            startActivity(Intent(requireContext(), LatihanActivity::class.java))
+        val hari = LocalDate.now().dayOfYear - 1
+        val judul = resources.getStringArray(R.array.judul_tips)
+        val isi = resources.getStringArray(R.array.isi_tips)
+        b.judulTip.text = judul[hari % judul.size]
+        b.isiTip.text = isi[hari % isi.size]
+        b.tutorial.setOnClickListener { startActivity(Intent(host, TutorialHomeActivity::class.java)) }
+        KatalogRepository.katalog.observe(viewLifecycleOwner) { katalog ->
+            val ids = ProgramDiikuti.ids(host)
+            val program = katalog.program.firstOrNull { it.id.toString() in ids }
+            b.utama.text = program?.let { getString(R.string.lanjut_program, it.nama) } ?: getString(R.string.pilih_gerakan)
+            b.utama.setOnClickListener {
+                if (program == null) host.bukaGerakan() else DetailProgramActivity.buka(host, program.id)
+            }
+            val gerakan = katalog.gerakan
+            val pilihan = if (gerakan.isEmpty()) null else gerakan[hari % gerakan.size]
+            b.kartu.isVisible = pilihan != null
+            b.judulRekom.isVisible = pilihan != null
+            if (pilihan != null) {
+                b.foto.setImageResource(pilihan.gambar)
+                b.rekomendasi.text = getString(R.string.rekomendasi_info, pilihan.nama, pilihan.setRep)
+                b.kartu.setOnClickListener { DetailActivity.buka(host, pilihan) }
+            }
+            b.kategori.removeAllViews()
+            gerakan.flatMap { it.otot.split(",").map(String::trim) }.distinct().forEach { nama ->
+                b.kategori.addView(Chip(host).apply {
+                    text = nama
+                    setOnClickListener { host.bukaGerakan(nama) }
+                })
+            }
         }
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 }

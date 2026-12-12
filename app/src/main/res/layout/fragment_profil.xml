@@ -1,0 +1,56 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:background="@color/sporta_background">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="26sp"
+            android:fontFamily="@font/montserrat_bold"
+            android:textColor="@color/sporta_charcoal"
+            android:text="@string/nav_profil" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_hero_sporta">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/nama"
+                android:textSize="23sp"
+                android:fontFamily="@font/montserrat_bold"
+                android:textColor="@color/white" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/status"
+                android:textSize="16sp"
+                android:fontFamily="@font/inter_regular"
+                android:textColor="@color/white"
+                android:paddingTop="8dp" />
+        </LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/penjelasan"
+            android:textSize="16sp"
+            android:fontFamily="@font/inter_regular"
+            android:textColor="@color/sporta_charcoal"
+            android:paddingTop="16dp"
+            android:paddingBottom="12dp" />
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/sesi"
+            android:text="@string/keluar" />
+    </LinearLayout>
+</ScrollView>

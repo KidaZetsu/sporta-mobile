@@ -39,7 +39,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
-                    android:contentDescription="Foto gerakan" />
+                    android:contentDescription="@string/m4_foto" />
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
@@ -79,6 +79,14 @@
                 android:textSize="14sp"
                 tools:text="Target: 3 set × 12 rep" />
 
+<TextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:textSize="18sp"
+    android:fontFamily="@font/montserrat_bold"
+    android:textColor="@color/sporta_charcoal"
+    android:paddingTop="16dp"
+    android:text="@string/langkah_gerakan" />
             <TextView
                 android:id="@+id/tvDetailDeskripsi"
                 android:layout_width="match_parent"
@@ -90,11 +98,19 @@
                 tools:text="Deskripsi gerakan" />
 
             <Button
+                android:id="@+id/btnCatat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/catat_ini" />
+
+            <Button
+                style="@style/Widget.Material3.Button.TextButton"
                 android:id="@+id/btnPanduan"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:text="Lihat Panduan Online" />
+                android:text="@string/panduan_online" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

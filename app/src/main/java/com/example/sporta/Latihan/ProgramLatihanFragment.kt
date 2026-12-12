@@ -16,15 +16,11 @@ class ProgramLatihanFragment : Fragment(R.layout.fragment_program_latihan) {
 
     private lateinit var programAdapter: ProgramAdapter
 
-    // Daftar program yang sedang berlaku (status diikuti ada di sini)
-    private var daftarProgram = emptyList<ProgramModel>()
-    private val diikuti = mutableSetOf<String>()
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentProgramLatihanBinding.bind(view)
 
-        programAdapter = ProgramAdapter { program -> ubahStatus(program) }
+        programAdapter = ProgramAdapter { program -> com.example.sporta.Program.DetailProgramActivity.buka(requireContext(), program.id) }
 
         // Berbeda dari tab Gerakan: LinearLayoutManager = daftar vertikal 1 kolom
         binding.rvProgram.apply {
@@ -32,34 +28,20 @@ class ProgramLatihanFragment : Fragment(R.layout.fragment_program_latihan) {
             adapter = programAdapter
         }
 
-        KatalogRepository.katalog.observe(viewLifecycleOwner) { katalog ->
-            daftarProgram = katalog.program.map { it.copy(diikuti = it.nama in diikuti) }
-            tampilkanDaftar()
-        }
+        KatalogRepository.katalog.observe(viewLifecycleOwner) { tampilkanDaftar() }
     }
 
-    // Balik status diikuti pada program yang dipilih
-    private fun ubahStatus(program: ProgramModel) {
-        // copy() membuat objek baru dengan satu field berbeda,
-        // supaya DiffUtil bisa mendeteksi perubahan
-        if (program.diikuti) diikuti.remove(program.nama) else diikuti.add(program.nama)
-        daftarProgram = daftarProgram.map {
-            if (it.nama == program.nama) it.copy(diikuti = !it.diikuti) else it
-        }
+    override fun onResume() {
+        super.onResume()
         tampilkanDaftar()
-
-        val pesan = if (!program.diikuti) {
-            "Program ${program.nama} dimulai"
-        } else {
-            "Program ${program.nama} dihentikan"
-        }
-        Snackbar.make(binding.root, pesan, Snackbar.LENGTH_SHORT).show()
     }
 
     private fun tampilkanDaftar() {
-        programAdapter.submitList(daftarProgram)
-        val jumlahDiikuti = daftarProgram.count { it.diikuti }
-        binding.tvRingkasan.text = "$jumlahDiikuti dari ${daftarProgram.size} program diikuti"
+        val katalog = KatalogRepository.katalog.value ?: return
+        val ids = com.example.sporta.data.ProgramDiikuti.ids(requireContext())
+        val daftar = katalog.program.map { it.copy(diikuti = it.id.toString() in ids) }
+        programAdapter.submitList(daftar)
+        binding.tvRingkasan.text = getString(R.string.program_ringkas, getString(katalog.status), daftar.count { it.diikuti })
     }
 
     override fun onDestroyView() {

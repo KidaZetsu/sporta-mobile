@@ -13,9 +13,9 @@
         android:paddingStart="20dp"
         android:paddingTop="16dp"
         android:paddingEnd="20dp"
-        android:text="Pilih Program Latihanmu"
+        android:text="@string/nav_program"
         android:textColor="@color/sporta_charcoal"
-        android:textSize="18sp" />
+        android:textSize="24sp" />
 
     <TextView
         android:id="@+id/tvRingkasan"

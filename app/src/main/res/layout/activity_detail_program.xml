@@ -1,0 +1,53 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@color/sporta_background">
+    <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:id="@+id/kembali"
+        android:text="@string/kembali" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/judul"
+        android:textSize="26sp"
+        android:fontFamily="@font/montserrat_bold"
+        android:textColor="@color/sporta_charcoal" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/info"
+        android:textSize="16sp"
+        android:fontFamily="@font/inter_regular"
+        android:textColor="@color/sporta_text_secondary" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/deskripsi"
+        android:textSize="16sp"
+        android:fontFamily="@font/inter_regular"
+        android:textColor="@color/sporta_charcoal"
+        android:paddingTop="12dp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:fontFamily="@font/montserrat_bold"
+        android:textColor="@color/sporta_charcoal"
+        android:paddingTop="16dp"
+        android:text="@string/urutan_latihan" />
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:id="@+id/langkah"
+        android:layout_weight="1" />
+    <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/ikuti"
+        android:text="@string/ikuti_program" />
+</LinearLayout>

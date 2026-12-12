@@ -12,7 +12,7 @@ import com.example.sporta.databinding.ItemProgramBinding
 
 private object SelisihProgram : DiffUtil.ItemCallback<ProgramModel>() {
     override fun areItemsTheSame(lama: ProgramModel, baru: ProgramModel): Boolean =
-        lama.nama == baru.nama
+        lama.id == baru.id
 
     // diikuti berubah -> isi berbeda -> kartu ini digambar ulang
     override fun areContentsTheSame(lama: ProgramModel, baru: ProgramModel): Boolean =
@@ -57,17 +57,18 @@ class ProgramAdapter(
 
             // Tampilan tombol mengikuti status diikuti
             if (program.diikuti) {
-                btnMulai.text = "Sedang diikuti"
+                btnMulai.setText(R.string.sedang_diikuti)
                 btnMulai.backgroundTintList = ColorStateList.valueOf(
                     ContextCompat.getColor(context, R.color.sporta_charcoal)
                 )
             } else {
-                btnMulai.text = "Mulai"
+                btnMulai.setText(R.string.lihat_program)
                 btnMulai.backgroundTintList = ColorStateList.valueOf(
                     ContextCompat.getColor(context, R.color.sporta_red)
                 )
             }
 
+            root.setOnClickListener { onTombolClick(program) }
             btnMulai.setOnClickListener { onTombolClick(program) }
         }
     }

@@ -9,11 +9,15 @@
         android:icon="@drawable/ic_gerakan"
         android:title="@string/nav_gerakan" />
     <item
+        android:id="@+id/program"
+        android:icon="@drawable/ic_program"
+        android:title="@string/nav_program" />
+    <item
         android:id="@+id/progress"
         android:icon="@drawable/ic_progress"
         android:title="@string/nav_progress" />
     <item
-        android:id="@+id/program"
-        android:icon="@drawable/ic_program"
-        android:title="@string/nav_program" />
+        android:id="@+id/profil"
+        android:icon="@drawable/ic_profil"
+        android:title="@string/nav_profil" />
 </menu>

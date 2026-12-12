@@ -91,6 +91,8 @@ class LoginActivity : AppCompatActivity() {
         val pesanId = if (!Sesi.tersedia) R.string.auth_offline else model.pesan.value
         pesan.isVisible = pesanId != null
         if (pesanId != null) pesan.setText(pesanId)
+        tvTitle.setText(if (model.daftar) R.string.m4_daftar_judul else R.string.auth_judul)
+        tvSubtitle.setText(if (model.daftar) R.string.m4_daftar_info else R.string.auth_info)
         tilUsername.isVisible = model.daftar
         btnLogin.setText(when {
             sibuk -> R.string.auth_sibuk

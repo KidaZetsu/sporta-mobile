@@ -11,6 +11,19 @@ import com.example.sporta.databinding.ActivityDetailBinding
 
 class DetailActivity : AppCompatActivity() {
 
+    companion object {
+        fun buka(context: android.content.Context, gerakan: com.example.sporta.Gerakan.GerakanModel) {
+            context.startActivity(Intent(context, DetailActivity::class.java).apply {
+                putExtra("nama", gerakan.nama)
+                putExtra("otot", gerakan.otot)
+                putExtra("setRep", gerakan.setRep)
+                putExtra("level", gerakan.level)
+                putExtra("gambar", gerakan.gambar)
+                putExtra("deskripsi", gerakan.deskripsi)
+            })
+        }
+    }
+
     private lateinit var binding: ActivityDetailBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,8 +54,8 @@ class DetailActivity : AppCompatActivity() {
         // Tampilkan data
         binding.tvDetailNama.text = nama
         binding.tvDetailLevel.text = level
-        binding.tvDetailOtot.text = "Otot: $otot"
-        binding.tvDetailSetRep.text = "Target: $setRep"
+        binding.tvDetailOtot.text = getString(R.string.m4_otot, otot)
+        binding.tvDetailSetRep.text = getString(R.string.m4_target, setRep)
         binding.tvDetailDeskripsi.text = deskripsi
 
         val warna = when (level) {
@@ -56,6 +69,11 @@ class DetailActivity : AppCompatActivity() {
             .load(gambar)
             .into(binding.imgDetail)
 
+        binding.btnCatat.setOnClickListener {
+            startActivity(Intent(this, com.example.sporta.Progress.RiwayatFormActivity::class.java)
+                .putExtra("namaGerakan", nama))
+        }
+
         // Tombol panduan -> WebViewActivity
         binding.btnPanduan.setOnClickListener {
             val intent = Intent(this, WebViewActivity::class.java)
@@ -64,11 +82,7 @@ class DetailActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        binding.imgDetail.setOnClickListener {
-            com.google.android.material.snackbar.Snackbar
-                .make(binding.root, "Semangat latihan $nama, Spartan!", com.google.android.material.snackbar.Snackbar.LENGTH_SHORT)
-                .show()
-        }
+
     }
 
     // Tombol back di Toolbar

@@ -73,7 +73,7 @@ object KatalogRepository {
             val isi = langkah.map { gerakan.getValue(requireNotNull(it.gerakanId)) }
             ProgramModel(
                 requireNotNull(baris.nama), requireNotNull(baris.durasi), requireNotNull(baris.level),
-                isi.size, requireNotNull(baris.deskripsi), gerakanBerurutan = isi
+                isi.size, requireNotNull(baris.deskripsi), id = requireNotNull(baris.id), gerakanBerurutan = isi
             )
         }
         return Katalog(gerakan.values.toList(), program, R.string.katalog_supabase)
