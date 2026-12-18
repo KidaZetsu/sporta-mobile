@@ -25,6 +25,10 @@ import com.example.sporta.data.muatKatalogAktif
 import com.example.sporta.databinding.ActivityDetailProgramBinding
 import com.example.sporta.databinding.ItemLangkahBinding
 import kotlinx.coroutines.launch
+import com.example.sporta.Workout.Langkah
+import com.example.sporta.Workout.LatihanActivity
+import com.example.sporta.Workout.TargetLatihan
+import com.google.android.material.snackbar.Snackbar
 
 class DetailProgramActivity : AppCompatActivity() {
     companion object {
@@ -52,6 +56,20 @@ class DetailProgramActivity : AppCompatActivity() {
         KatalogRepository.katalog.observe(this) { katalog ->
             val program = katalog.program.find { it.id == id }
             b.ikuti.isEnabled = program != null
+            b.mulai.isEnabled = program != null
+            b.mulai.setOnClickListener {
+                if (program == null) return@setOnClickListener
+                val langkah = program.gerakanBerurutan.mapNotNull { gerakan ->
+                    TargetLatihan.baca(gerakan.setRep)?.let { target ->
+                        Langkah(gerakan.nama, gerakan.gambar, gerakan.deskripsi, target)
+                    }
+                }
+                if (langkah.isEmpty() || langkah.size != program.jumlahGerakan) {
+                    Snackbar.make(b.root, R.string.sesi_tidak_valid, Snackbar.LENGTH_LONG).show()
+                } else {
+                    LatihanActivity.buka(this, program.nama, langkah)
+                }
+            }
             b.level.isVisible = program != null
             b.foto.isVisible = program != null
             if (program != null) {

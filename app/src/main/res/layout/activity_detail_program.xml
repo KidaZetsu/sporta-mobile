@@ -98,12 +98,20 @@
         android:background="@color/sporta_border" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/ikuti"
+        android:id="@+id/mulai"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginVertical="8dp"
+        android:layout_marginTop="6dp"
         android:minHeight="56dp"
-        android:text="@string/ikuti_program"
-        android:textSize="16sp" />
+        android:text="@string/mulai_latihan"
+        android:textSize="16sp"
+        app:icon="@drawable/ic_mainkan"
+        app:iconGravity="textStart" />
+    <Button
+        android:id="@+id/ikuti"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ikuti_program" />
 </LinearLayout>

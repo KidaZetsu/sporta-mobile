@@ -11,7 +11,7 @@ import com.example.sporta.data.entity.RiwayatEntity
 
 @Database(
     entities = [RiwayatEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -26,6 +26,17 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val migrasi2ke3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE riwayat_latihan ADD COLUMN idSesi TEXT")
+                db.execSQL("ALTER TABLE riwayat_latihan ADD COLUMN durasiMs INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE riwayat_latihan ADD COLUMN detikTahan INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE riwayat_latihan ADD COLUMN repetisiSesi INTEGER")
+                // SQLite mengizinkan banyak nilai NULL untuk catatan manual.
+                db.execSQL("CREATE UNIQUE INDEX index_riwayat_latihan_idSesi ON riwayat_latihan(idSesi)")
+            }
+        }
+
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
@@ -36,7 +47,7 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "sporta_database"
-                ).addMigrations(migrasi1ke2).build().also { INSTANCE = it }
+                ).addMigrations(migrasi1ke2, migrasi2ke3).build().also { INSTANCE = it }
             }
     }
 }

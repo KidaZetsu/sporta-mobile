@@ -146,22 +146,40 @@
         android:background="@color/sporta_border" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnPanduan"
+        android:id="@+id/mulai"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:minHeight="56dp"
-        android:text="@string/panduan_online"
+        android:text="@string/mulai_latihan"
         android:textSize="16sp"
-        app:icon="@drawable/ic_youtube"
+        app:icon="@drawable/ic_mainkan"
         app:iconGravity="textStart" />
 
-    <Button
-        android:id="@+id/btnCatat"
-        style="@style/Widget.Material3.Button.TextButton"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:text="@string/catat_ini" />
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPanduan"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingHorizontal="4dp"
+            android:text="@string/panduan_online"
+            app:icon="@drawable/ic_youtube"
+            app:iconGravity="textStart" />
+
+        <Button
+            android:id="@+id/btnCatat"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingHorizontal="4dp"
+            android:text="@string/catat_ini" />
+    </LinearLayout>
 </LinearLayout>

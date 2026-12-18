@@ -13,6 +13,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import com.example.sporta.Gerakan.GerakanModel
 import com.example.sporta.Progress.RiwayatFormActivity
+import com.example.sporta.Workout.Langkah
+import com.example.sporta.Workout.LatihanActivity
+import com.example.sporta.Workout.TargetLatihan
 import com.example.sporta.data.Favorit
 import com.example.sporta.databinding.ActivityDetailBinding
 import com.example.sporta.databinding.ItemPetunjukBinding
@@ -56,13 +59,23 @@ class DetailActivity : AppCompatActivity() {
         binding.otot.text = otot
         binding.ikonOtot.setImageResource(ikonOtot[otot.substringBefore(',').trim()] ?: R.drawable.ic_gerakan)
         Favorit.pasang(binding.favorit, nama)
-        tampilkanTarget(intent.getStringExtra("setRep").orEmpty())
+        val teks = intent.getStringExtra("setRep").orEmpty()
+        val target = TargetLatihan.baca(teks)
+        tampilkanTarget(teks, target)
         val deskripsi = intent.getStringExtra("deskripsi").orEmpty()
         deskripsi.split(Regex("(?<=[.!?])\\s+")).filter { it.isNotBlank() }.forEachIndexed { i, teks ->
             val baris = ItemPetunjukBinding.inflate(layoutInflater, binding.petunjuk, false)
             baris.nomor.text = getString(R.string.nomor_langkah, i + 1)
             baris.isi.text = teks
             binding.petunjuk.addView(baris.root)
+        }
+        binding.mulai.setOnClickListener {
+            if (target == null) {
+                Snackbar.make(binding.root, R.string.sesi_tidak_valid, Snackbar.LENGTH_LONG).show()
+            } else {
+                val langkah = Langkah(nama, intent.getIntExtra("gambar", R.drawable.ic_gerakan), deskripsi, target)
+                LatihanActivity.buka(this, nama, listOf(langkah))
+            }
         }
         binding.kembali.setOnClickListener { finishAfterTransition() }
         binding.btnCatat.setOnClickListener {
@@ -71,20 +84,16 @@ class DetailActivity : AppCompatActivity() {
         binding.btnPanduan.setOnClickListener { bukaYoutube(nama) }
     }
 
-    private fun tampilkanTarget(teks: String) = with(binding) {
-        val pola = Regex("""(\d+)\s*set\s*[×x]\s*(\d+)\s*(rep|detik)""", RegexOption.IGNORE_CASE)
-        val hasil = pola.matchEntire(teks.trim())
-        // Pertahankan teks asli jika server kelak memakai format target yang berbeda.
+    private fun tampilkanTarget(teks: String, hasil: TargetLatihan?) = with(binding) {
         target.isVisible = hasil == null
         statistik.isVisible = hasil != null
         target.text = teks
         if (hasil != null) {
-            val (set, banyak, satuan) = hasil.destructured
-            setLatihan.nilai.text = set
+            setLatihan.nilai.text = hasil.set.toString()
             setLatihan.label.setText(R.string.label_set)
-            jumlah.nilai.text = banyak
-            jumlah.label.setText(if (satuan.equals("rep", true)) R.string.label_rep else R.string.label_durasi)
-            istirahat.nilai.setText(R.string.waktu_istirahat)
+            jumlah.nilai.text = hasil.jumlah.toString()
+            jumlah.label.setText(if (hasil.waktu) R.string.label_durasi else R.string.label_rep)
+            istirahat.nilai.text = getString(R.string.waktu_istirahat, TargetLatihan.ISTIRAHAT)
             istirahat.label.setText(R.string.label_istirahat)
         }
     }

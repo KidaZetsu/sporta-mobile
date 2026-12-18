@@ -45,7 +45,12 @@ class RiwayatAdapter(
 
         with(holder.binding) {
             tvNama.text = riwayat.namaGerakan
-            tvTarget.text = root.context.getString(R.string.target_riwayat, riwayat.jumlahSet, riwayat.jumlahRep)
+            tvTarget.text = if (riwayat.idSesi == null) {
+                root.context.getString(R.string.target_riwayat, riwayat.jumlahSet, riwayat.jumlahRep)
+            } else {
+                root.context.getString(R.string.hasil_sesi, riwayat.jumlahSet,
+                    riwayat.totalRep(), riwayat.detikTahan, riwayat.durasiMs / 60000, riwayat.durasiMs / 1000 % 60)
+            }
             tvTanggal.text = formatTanggal.format(Date(riwayat.tanggal))
 
             // Catatan opsional: disembunyikan kalau kosong

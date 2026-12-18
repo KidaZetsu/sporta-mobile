@@ -1,0 +1,9 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="112dp" android:height="112dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="@color/sporta_deep_red" android:pathData="M15,4H39L64,45H40Z" />
+    <path android:fillColor="@color/sporta_red" android:pathData="M85,4H61L36,45H60Z" />
+    <path android:fillColor="@color/sporta_orange" android:pathData="M50,29a33,33 0,1 0,0.01 0Z" />
+    <path android:fillColor="#FFCC58" android:pathData="M50,34a27,27 0,1 0,0.01 0Z" />
+    <path android:fillColor="@color/sporta_charcoal" android:pathData="M32,62L37,57L46,66L64,48L69,53L46,76Z" />
+</vector>

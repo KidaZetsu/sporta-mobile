@@ -2,6 +2,7 @@ package com.example.sporta.data.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.example.sporta.data.entity.RiwayatEntity
 import kotlinx.coroutines.flow.Flow
@@ -20,8 +21,11 @@ interface RiwayatDao {
     @Insert
     suspend fun insert(riwayat: RiwayatEntity)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun simpanSesi(riwayat: RiwayatEntity): Long
+
     @Query("""UPDATE riwayat_latihan SET namaGerakan = :nama, jumlahSet = :setBaru,
-              jumlahRep = :rep, catatan = :catatan WHERE id = :id AND pemilik = :pemilik""")
+              jumlahRep = :rep, catatan = :catatan WHERE id = :id AND pemilik = :pemilik AND idSesi IS NULL""")
     suspend fun update(id: Int, pemilik: String, nama: String, setBaru: Int, rep: Int, catatan: String): Int
 
     @Query("DELETE FROM riwayat_latihan WHERE id = :id AND pemilik = :pemilik")

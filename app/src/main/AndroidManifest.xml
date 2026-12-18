@@ -40,6 +40,7 @@
             android:name=".Home.tutorial.TutorialHomeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".Workout.LatihanActivity" android:exported="false" />
         <activity android:name=".Program.DetailProgramActivity" android:exported="false" />
         <activity
             android:name=".Progress.RiwayatFormActivity"

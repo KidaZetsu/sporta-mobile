@@ -60,6 +60,14 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
 
     // Membuka form. Tanpa parameter = mode tambah, dengan catatan = mode ubah
     private fun bukaForm(riwayat: RiwayatEntity? = null) {
+        if (riwayat?.idSesi != null) {
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(riwayat.namaGerakan)
+                .setMessage(riwayat.catatan)
+                .setPositiveButton(R.string.tutup_sesi, null)
+                .show()
+            return
+        }
         val intent = Intent(requireContext(), RiwayatFormActivity::class.java)
         if (riwayat != null) {
             intent.putExtra(RiwayatFormActivity.EXTRA_ID, riwayat.id)
@@ -86,7 +94,7 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
                             binding.statusRiwayat.root.isVisible = false
                             binding.rvRiwayat.isVisible = true
                             binding.tvRingkasan.isVisible = true
-                            val totalRep = daftar.sumOf { it.jumlahSet * it.jumlahRep }
+                            val totalRep = daftar.sumOf { it.totalRep() }
                             binding.tvRingkasan.text = getString(R.string.statistik_latihan, daftar.size, totalRep, streak(daftar))
                         }
                     }
