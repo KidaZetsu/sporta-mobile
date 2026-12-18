@@ -1,63 +1,109 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp"
-    android:background="@color/sporta_background">
-    <com.google.android.material.button.MaterialButton
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        android:id="@+id/kembali"
-        android:text="@string/kembali" />
+    android:background="@color/white"
+    android:orientation="vertical">
+
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:id="@+id/judul"
-        android:textSize="26sp"
-        android:fontFamily="@font/montserrat_bold"
-        android:textColor="@color/sporta_charcoal" />
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:id="@+id/info"
-        android:textSize="16sp"
-        android:fontFamily="@font/inter_regular"
-        android:textColor="@color/sporta_text_secondary" />
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:id="@+id/deskripsi"
-        android:textSize="16sp"
-        android:fontFamily="@font/inter_regular"
-        android:textColor="@color/sporta_charcoal"
-        android:paddingTop="12dp" />
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="18sp"
-        android:fontFamily="@font/montserrat_bold"
-        android:textColor="@color/sporta_charcoal"
-        android:paddingTop="16dp"
-        android:text="@string/urutan_latihan" />
-    <androidx.recyclerview.widget.RecyclerView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:id="@+id/langkah"
-        android:nestedScrollingEnabled="false" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/foto"
+                    android:layout_width="match_parent"
+                    android:layout_height="224dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop" />
+
+                <ImageButton
+                    android:id="@+id/kembali"
+                    style="@style/SportaIkon"
+                    android:layout_margin="12dp"
+                    android:contentDescription="@string/kembali"
+                    android:src="@drawable/ic_arrow_back"
+                    app:tint="@color/sporta_charcoal" />
+
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-20dp"
+                android:background="@drawable/bg_form"
+                android:orientation="vertical"
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="16dp">
+
+                <TextView
+                    android:id="@+id/level"
+                    style="@style/SportaLabel" />
+
+                <TextView
+                    android:id="@+id/judul"
+                    style="@style/SportaJudul"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:id="@+id/info"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="@font/inter_semibold"
+                    android:textColor="@color/sporta_text_secondary" />
+
+                <TextView
+                    android:id="@+id/deskripsi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/inter_regular"
+                    android:lineSpacingExtra="2dp"
+                    android:textColor="@color/sporta_charcoal"
+                    android:textSize="15sp" />
+
+                <TextView
+                    style="@style/SportaJudul"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/urutan_latihan" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/langkah"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false" />
+            </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/sporta_border" />
+
     <com.google.android.material.button.MaterialButton
+        android:id="@+id/ikuti"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/ikuti"
-        android:text="@string/ikuti_program" />
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginVertical="8dp"
+        android:minHeight="56dp"
+        android:text="@string/ikuti_program"
+        android:textSize="16sp" />
 </LinearLayout>

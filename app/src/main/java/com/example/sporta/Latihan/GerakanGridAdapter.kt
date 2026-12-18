@@ -2,13 +2,13 @@ package com.example.sporta.Latihan
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
+import android.view.View
+import com.example.sporta.data.Favorit
+import com.example.sporta.ui.tampilkanLevel
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.example.sporta.Gerakan.GerakanModel
-import com.example.sporta.R
 import com.example.sporta.databinding.ItemGerakanGridBinding
 
 // Aturan DiffUtil: bagaimana membandingkan item lama dan baru
@@ -23,7 +23,8 @@ private object SelisihGerakan : DiffUtil.ItemCallback<GerakanModel>() {
 }
 
 class GerakanGridAdapter(
-    private val onItemClick: (GerakanModel) -> Unit
+    private val buka: (GerakanModel, View) -> Unit,
+    private val saatBerubah: () -> Unit
 ) : ListAdapter<GerakanModel, GerakanGridAdapter.GerakanViewHolder>(SelisihGerakan) {
 
     // ViewHolder: memegang binding satu kartu
@@ -46,22 +47,11 @@ class GerakanGridAdapter(
             tvNama.text = gerakan.nama
             tvOtot.text = gerakan.otot
             tvSetRep.text = gerakan.setRep
-            tvLevel.text = gerakan.level
-
-            // Warna level mengikuti colors.xml
-            val warna = when (gerakan.level) {
-                "Pemula" -> R.color.level_pemula_teks
-                "Menengah" -> R.color.level_menengah_teks
-                else -> R.color.level_mahir
-            }
-            tvLevel.setTextColor(ContextCompat.getColor(root.context, warna))
-
-            Glide.with(holder.itemView.context)
-                .load(gerakan.gambar)
-                .into(imgGerakan)
-
-            // Laporkan klik ke luar (ke Fragment)
-            root.setOnClickListener { onItemClick(gerakan) }
+            tvLevel.tampilkanLevel(gerakan.level)
+            imgGerakan.setImageResource(gerakan.gambar)
+            imgGerakan.transitionName = gerakan.nama
+            Favorit.pasang(favorit, gerakan.nama, saatBerubah)
+            root.setOnClickListener { buka(gerakan, imgGerakan) }
         }
     }
 }

@@ -1,23 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/sporta_background"
-    tools:context=".DetailActivity">
+    android:background="@color/white"
+    android:orientation="vertical">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        app:titleTextColor="@android:color/white" />
-
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
@@ -25,92 +13,155 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:orientation="vertical">
 
-            <com.google.android.material.card.MaterialCardView
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="220dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp">
+                android:layout_height="wrap_content">
 
                 <ImageView
-                    android:id="@+id/imgDetail"
+                    android:id="@+id/foto"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:contentDescription="@string/m4_foto" />
-            </com.google.android.material.card.MaterialCardView>
+                    android:layout_height="232dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter" />
 
-            <TextView
-                android:id="@+id/tvDetailNama"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:textColor="@color/sporta_charcoal"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                tools:text="Push Up Klasik" />
+                <ImageButton
+                    android:id="@+id/kembali"
+                    style="@style/SportaIkon"
+                    android:layout_margin="12dp"
+                    android:contentDescription="@string/kembali"
+                    android:src="@drawable/ic_arrow_back"
+                    app:tint="@color/sporta_charcoal" />
 
-            <TextView
-                android:id="@+id/tvDetailLevel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                tools:text="Pemula" />
+                <ImageButton
+                    android:id="@+id/favorit"
+                    style="@style/SportaIkon"
+                    android:layout_gravity="end"
+                    android:layout_margin="12dp"
+                    android:contentDescription="@string/lihat_favorit"
+                    android:src="@drawable/ic_simpan" />
+            </FrameLayout>
 
-            <TextView
-                android:id="@+id/tvDetailOtot"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:textColor="@color/sporta_text_secondary"
-                android:textSize="14sp"
-                tools:text="Otot: Dada" />
-
-            <TextView
-                android:id="@+id/tvDetailSetRep"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/sporta_text_secondary"
-                android:textSize="14sp"
-                tools:text="Target: 3 set × 12 rep" />
-
-<TextView
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:textSize="18sp"
-    android:fontFamily="@font/montserrat_bold"
-    android:textColor="@color/sporta_charcoal"
-    android:paddingTop="16dp"
-    android:text="@string/langkah_gerakan" />
-            <TextView
-                android:id="@+id/tvDetailDeskripsi"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:textColor="@color/sporta_charcoal"
-                android:textSize="15sp"
-                android:lineSpacingExtra="4dp"
-                tools:text="Deskripsi gerakan" />
+                android:layout_marginTop="0dp"
+                android:background="@drawable/bg_form"
+                android:orientation="vertical"
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="16dp">
 
-            <Button
-                android:id="@+id/btnCatat"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/catat_ini" />
+                <TextView
+                    android:id="@+id/level"
+                    style="@style/SportaLabel" />
 
-            <Button
-                style="@style/Widget.Material3.Button.TextButton"
-                android:id="@+id/btnPanduan"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="@string/panduan_online" />
+                <TextView
+                    android:id="@+id/judul"
+                    style="@style/SportaJudul"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:id="@+id/target"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/inter_semibold"
+                    android:textColor="@color/sporta_charcoal"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:id="@+id/statistik"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_pencarian"
+                    android:orientation="horizontal"
+                    android:paddingVertical="12dp">
+
+                    <include android:id="@+id/setLatihan" layout="@layout/item_target" />
+                    <include android:id="@+id/jumlah" layout="@layout/item_target" />
+                    <include android:id="@+id/istirahat" layout="@layout/item_target" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SportaJudul"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:text="@string/langkah_gerakan" />
+
+                <LinearLayout
+                    android:id="@+id/petunjuk"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/ikonOtot"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:importantForAccessibility="no" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/SportaJudul"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/fokus_detail"
+                            android:textSize="17sp" />
+
+                        <TextView
+                            android:id="@+id/otot"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/inter_medium"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/sporta_border" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnPanduan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="8dp"
+        android:minHeight="56dp"
+        android:text="@string/panduan_online"
+        android:textSize="16sp"
+        app:icon="@drawable/ic_youtube"
+        app:iconGravity="textStart" />
+
+    <Button
+        android:id="@+id/btnCatat"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="@string/catat_ini" />
 </LinearLayout>

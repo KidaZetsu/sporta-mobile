@@ -1,25 +1,41 @@
 package com.example.sporta
 
+import android.animation.ValueAnimator
+import android.app.Activity
+import android.app.ActivityOptions
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
-import com.example.sporta.ui.pasangInset
+import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
-import com.bumptech.glide.Glide
+import androidx.core.view.isVisible
+import com.example.sporta.Gerakan.GerakanModel
+import com.example.sporta.Progress.RiwayatFormActivity
+import com.example.sporta.data.Favorit
 import com.example.sporta.databinding.ActivityDetailBinding
+import com.example.sporta.databinding.ItemPetunjukBinding
+import com.example.sporta.ui.ikonOtot
+import com.example.sporta.ui.pasangInset
+import com.example.sporta.ui.tampilkanLevel
+import com.google.android.material.snackbar.Snackbar
 
 class DetailActivity : AppCompatActivity() {
-
     companion object {
-        fun buka(context: android.content.Context, gerakan: com.example.sporta.Gerakan.GerakanModel) {
-            context.startActivity(Intent(context, DetailActivity::class.java).apply {
+        fun buka(context: Context, gerakan: GerakanModel, foto: View? = null) {
+            val intent = Intent(context, DetailActivity::class.java).apply {
                 putExtra("nama", gerakan.nama)
                 putExtra("otot", gerakan.otot)
                 putExtra("setRep", gerakan.setRep)
                 putExtra("level", gerakan.level)
                 putExtra("gambar", gerakan.gambar)
                 putExtra("deskripsi", gerakan.deskripsi)
-            })
+            }
+            val opsi = if (context is Activity && foto != null && ValueAnimator.areAnimatorsEnabled()) {
+                ActivityOptions.makeSceneTransitionAnimation(context, foto, gerakan.nama).toBundle()
+            } else null
+            context.startActivity(intent, opsi)
         }
     }
 
@@ -29,60 +45,63 @@ class DetailActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
         pasangInset(binding.root)
 
-        // Ambil data kiriman dari GerakanFragment
-        val nama = intent.getStringExtra("nama") ?: ""
-        val otot = intent.getStringExtra("otot") ?: ""
-        val setRep = intent.getStringExtra("setRep") ?: ""
-        val level = intent.getStringExtra("level") ?: ""
-        val gambar = intent.getIntExtra("gambar", R.drawable.logo_sporta)
-        val deskripsi = intent.getStringExtra("deskripsi") ?: ""
-
-        // Toolbar dengan tombol back
-        setSupportActionBar(binding.toolbar)
-        supportActionBar?.title = nama
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setHomeAsUpIndicator(R.drawable.ic_arrow_back)
-
-        // Tampilkan data
-        binding.tvDetailNama.text = nama
-        binding.tvDetailLevel.text = level
-        binding.tvDetailOtot.text = getString(R.string.m4_otot, otot)
-        binding.tvDetailSetRep.text = getString(R.string.m4_target, setRep)
-        binding.tvDetailDeskripsi.text = deskripsi
-
-        val warna = when (level) {
-            "Pemula" -> R.color.level_pemula_teks
-            "Menengah" -> R.color.level_menengah_teks
-            else -> R.color.level_mahir
+        val nama = intent.getStringExtra("nama").orEmpty()
+        val otot = intent.getStringExtra("otot").orEmpty()
+        binding.judul.text = nama
+        binding.level.tampilkanLevel(intent.getStringExtra("level").orEmpty())
+        binding.foto.transitionName = nama
+        binding.foto.setImageResource(intent.getIntExtra("gambar", R.drawable.ic_gerakan))
+        binding.otot.text = otot
+        binding.ikonOtot.setImageResource(ikonOtot[otot.substringBefore(',').trim()] ?: R.drawable.ic_gerakan)
+        Favorit.pasang(binding.favorit, nama)
+        tampilkanTarget(intent.getStringExtra("setRep").orEmpty())
+        val deskripsi = intent.getStringExtra("deskripsi").orEmpty()
+        deskripsi.split(Regex("(?<=[.!?])\\s+")).filter { it.isNotBlank() }.forEachIndexed { i, teks ->
+            val baris = ItemPetunjukBinding.inflate(layoutInflater, binding.petunjuk, false)
+            baris.nomor.text = getString(R.string.nomor_langkah, i + 1)
+            baris.isi.text = teks
+            binding.petunjuk.addView(baris.root)
         }
-        binding.tvDetailLevel.setTextColor(ContextCompat.getColor(this, warna))
-
-        Glide.with(this)
-            .load(gambar)
-            .into(binding.imgDetail)
-
+        binding.kembali.setOnClickListener { finishAfterTransition() }
         binding.btnCatat.setOnClickListener {
-            startActivity(Intent(this, com.example.sporta.Progress.RiwayatFormActivity::class.java)
-                .putExtra("namaGerakan", nama))
+            startActivity(Intent(this, RiwayatFormActivity::class.java).putExtra("namaGerakan", nama))
         }
-
-        // Tombol panduan -> WebViewActivity
-        binding.btnPanduan.setOnClickListener {
-            val intent = Intent(this, WebViewActivity::class.java)
-            intent.putExtra("url", "https://www.google.com/search?q=cara+melakukan+$nama")
-            intent.putExtra("judul", getString(R.string.panduan_nama, nama))
-            startActivity(intent)
-        }
-
-
+        binding.btnPanduan.setOnClickListener { bukaYoutube(nama) }
     }
 
-    // Tombol back di Toolbar
-    override fun onSupportNavigateUp(): Boolean {
-        finish()
-        return true
+    private fun tampilkanTarget(teks: String) = with(binding) {
+        val pola = Regex("""(\d+)\s*set\s*[×x]\s*(\d+)\s*(rep|detik)""", RegexOption.IGNORE_CASE)
+        val hasil = pola.matchEntire(teks.trim())
+        // Pertahankan teks asli jika server kelak memakai format target yang berbeda.
+        target.isVisible = hasil == null
+        statistik.isVisible = hasil != null
+        target.text = teks
+        if (hasil != null) {
+            val (set, banyak, satuan) = hasil.destructured
+            setLatihan.nilai.text = set
+            setLatihan.label.setText(R.string.label_set)
+            jumlah.nilai.text = banyak
+            jumlah.label.setText(if (satuan.equals("rep", true)) R.string.label_rep else R.string.label_durasi)
+            istirahat.nilai.setText(R.string.waktu_istirahat)
+            istirahat.label.setText(R.string.label_istirahat)
+        }
+    }
+
+    private fun bukaYoutube(nama: String) {
+        val hasil = Uri.parse("https://www.youtube.com/results").buildUpon()
+            .appendQueryParameter("search_query", getString(R.string.pencarian_youtube, nama))
+            .build()
+        val tautan = Intent(Intent.ACTION_VIEW, hasil)
+        try {
+            startActivity(Intent(tautan).setPackage("com.google.android.youtube"))
+        } catch (_: ActivityNotFoundException) {
+            try {
+                startActivity(tautan)
+            } catch (_: ActivityNotFoundException) {
+                Snackbar.make(binding.root, R.string.youtube_gagal, Snackbar.LENGTH_LONG).show()
+            }
+        }
     }
 }

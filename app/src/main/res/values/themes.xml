@@ -1,5 +1,6 @@
 <resources>
     <style name="Base.Theme.Sporta" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowActivityTransitions">true</item>
         <item name="colorPrimary">@color/sporta_red</item>
         <item name="colorOnPrimary">@color/sporta_surface</item>
         <item name="colorSecondary">@color/sporta_orange</item>

@@ -30,4 +30,7 @@
     <color name="dot_selected">#FFFFFF</color>
     <color name="level_pemula_teks">#176738</color>
     <color name="level_menengah_teks">#805200</color>
+    <color name="latar_pemula">#DFF6E7</color>
+    <color name="latar_mahir">#FFE6E5</color>
+    <color name="latar_filter">#F3F3F5</color>
 </resources>

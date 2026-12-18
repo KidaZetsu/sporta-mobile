@@ -53,7 +53,8 @@ object KatalogRepository {
         urutan: List<BarisUrutan>
     ): Katalog {
         val gerakan = daftarGerakan.associate { baris ->
-            val gambar = when (baris.gambar) {
+            // Beberapa gerakan di server masih berbagi gambar_key yang sama.
+            val gambar = GerakanData.semua.find { it.nama == baris.nama }?.gambar ?: when (baris.gambar) {
                 "pushup" -> R.drawable.gerakan_pushup
                 "diamond" -> R.drawable.gerakan_diamond
                 "plank" -> R.drawable.gerakan_plank

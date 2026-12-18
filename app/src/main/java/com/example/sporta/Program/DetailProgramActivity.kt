@@ -1,5 +1,11 @@
 package com.example.sporta.Program
 
+import android.animation.ValueAnimator
+import android.app.Activity
+import android.app.ActivityOptions
+import android.view.View
+import androidx.core.view.isVisible
+import com.example.sporta.ui.tampilkanLevel
 import android.content.Context
 import android.content.Intent
 import com.example.sporta.ui.pasangInset
@@ -22,8 +28,12 @@ import kotlinx.coroutines.launch
 
 class DetailProgramActivity : AppCompatActivity() {
     companion object {
-        fun buka(context: Context, id: Long) {
-            context.startActivity(Intent(context, DetailProgramActivity::class.java).putExtra("programId", id))
+        fun buka(context: Context, id: Long, foto: View? = null) {
+            val opsi = if (context is Activity && foto != null && ValueAnimator.areAnimatorsEnabled()) {
+                ActivityOptions.makeSceneTransitionAnimation(context, foto, "program-$id").toBundle()
+            } else null
+            val intent = Intent(context, DetailProgramActivity::class.java).putExtra("programId", id)
+            context.startActivity(intent, opsi)
         }
     }
 
@@ -33,7 +43,8 @@ class DetailProgramActivity : AppCompatActivity() {
         setContentView(b.root)
         pasangInset(b.root)
         val id = intent.getLongExtra("programId", -1)
-        b.kembali.setOnClickListener { finish() }
+        b.foto.transitionName = "program-$id"
+        b.kembali.setOnClickListener { finishAfterTransition() }
         b.langkah.layoutManager = LinearLayoutManager(this)
         fun tombol() = b.ikuti.setText(if (id.toString() in ProgramDiikuti.ids(this))
             R.string.berhenti_program else R.string.ikuti_program)
@@ -41,8 +52,14 @@ class DetailProgramActivity : AppCompatActivity() {
         KatalogRepository.katalog.observe(this) { katalog ->
             val program = katalog.program.find { it.id == id }
             b.ikuti.isEnabled = program != null
+            b.level.isVisible = program != null
+            b.foto.isVisible = program != null
+            if (program != null) {
+                b.level.tampilkanLevel(program.level)
+                b.foto.setImageResource(program.sampul)
+            }
             b.judul.text = program?.nama ?: getString(R.string.program_tidak_tersedia)
-            b.info.text = program?.let { getString(R.string.katalog_info_program, it.durasi, it.level, it.jumlahGerakan) }
+            b.info.text = program?.let { getString(R.string.program_info, it.durasi, it.jumlahGerakan) }
             b.deskripsi.text = program?.deskripsi
             b.langkah.adapter = LangkahAdapter(program?.gerakanBerurutan.orEmpty())
             tombol()
@@ -63,6 +80,7 @@ private class LangkahAdapter(private val daftar: List<GerakanModel>) : RecyclerV
     override fun onBindViewHolder(holder: Holder, position: Int) = with(holder.b) {
         val gerakan = daftar[position]
         nama.text = root.context.getString(R.string.nomor_gerakan, position + 1, gerakan.nama)
+        foto.setImageResource(gerakan.gambar)
         target.text = gerakan.setRep
         root.setOnClickListener { DetailActivity.buka(it.context, gerakan) }
     }

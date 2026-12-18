@@ -1,76 +1,61 @@
-<?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/SportaKartu"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="6dp"
+    android:layout_margin="5dp"
     android:clickable="true"
-    android:focusable="true"
-    app:cardBackgroundColor="@color/sporta_surface"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="2dp">
+    android:focusable="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingBottom="12dp">
 
         <ImageView
             android:id="@+id/imgGerakan"
             android:layout_width="match_parent"
-            android:layout_height="120dp"
-            android:contentDescription="@string/m4_foto"
-            android:scaleType="centerCrop" />
+            android:layout_height="105dp"
+            android:layout_marginTop="14dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter" />
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/tvNama"
+            style="@style/SportaJudul"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="10dp">
+            android:textSize="15sp" />
 
-            <TextView
-                android:id="@+id/tvNama"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:fontFamily="@font/inter_semibold"
-                android:maxLines="2"
-                android:textColor="@color/sporta_charcoal"
-                android:textSize="15sp"
-                tools:text="Push Up Klasik" />
+        <TextView
+            android:id="@+id/tvOtot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:fontFamily="@font/inter_regular"
+            android:textColor="@color/sporta_text_secondary"
+            android:textSize="13sp" />
 
-            <TextView
-                android:id="@+id/tvOtot"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:ellipsize="end"
-                android:maxLines="2"
-                android:textColor="@color/sporta_text_secondary"
-                android:textSize="12sp"
-                tools:text="Dada" />
+        <TextView
+            android:id="@+id/tvSetRep"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/inter_medium"
+            android:textColor="@color/sporta_charcoal"
+            android:textSize="13sp" />
 
-            <TextView
-                android:id="@+id/tvSetRep"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="@color/sporta_charcoal"
-                android:textSize="12sp"
-                tools:text="3 set × 12 rep" />
-
-            <TextView
-                android:id="@+id/tvLevel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:fontFamily="@font/inter_semibold"
-                android:textSize="12sp"
-                tools:text="Pemula" />
-
-        </LinearLayout>
+        <TextView
+            android:id="@+id/tvLevel"
+            style="@style/SportaLabel"
+            android:layout_marginTop="8dp" />
     </LinearLayout>
 
+    <ImageButton
+        android:id="@+id/favorit"
+        style="@style/SportaIkon"
+        android:layout_gravity="top|end"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:padding="13dp" />
 </com.google.android.material.card.MaterialCardView>

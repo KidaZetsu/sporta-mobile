@@ -265,7 +265,7 @@
                     android:layout_width="86dp"
                     android:layout_height="60dp"
                     android:importantForAccessibility="no"
-                    android:scaleType="centerCrop"
+                    android:scaleType="fitCenter"
                     app:shapeAppearance="@style/ShapeAppearance.Sporta.Button" />
 
                 <LinearLayout

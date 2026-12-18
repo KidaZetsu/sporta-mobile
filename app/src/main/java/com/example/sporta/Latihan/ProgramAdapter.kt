@@ -1,9 +1,10 @@
 package com.example.sporta.Latihan
 
-import android.content.res.ColorStateList
+import androidx.core.view.isVisible
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
+import com.example.sporta.ui.tampilkanLevel
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -20,7 +21,7 @@ private object SelisihProgram : DiffUtil.ItemCallback<ProgramModel>() {
 }
 
 class ProgramAdapter(
-    private val onTombolClick: (ProgramModel) -> Unit
+    private val buka: (ProgramModel, View) -> Unit
 ) : ListAdapter<ProgramModel, ProgramAdapter.ProgramViewHolder>(SelisihProgram) {
 
     inner class ProgramViewHolder(val binding: ItemProgramBinding) :
@@ -40,36 +41,11 @@ class ProgramAdapter(
         with(holder.binding) {
             tvNama.text = program.nama
             tvInfo.text = context.getString(R.string.program_info, program.durasi, program.jumlahGerakan)
-            tvDeskripsi.text = program.deskripsi
-            tvLevel.text = program.level
-
-            // Warna level dipakai di teks level dan garis kiri kartu
-            val warnaLevel = ContextCompat.getColor(
-                context,
-                when (program.level) {
-                    "Pemula" -> R.color.level_pemula_teks
-                    "Menengah" -> R.color.level_menengah_teks
-                    else -> R.color.level_mahir
-                }
-            )
-            tvLevel.setTextColor(warnaLevel)
-            viewStrip.setBackgroundColor(warnaLevel)
-
-            // Tampilan tombol mengikuti status diikuti
-            if (program.diikuti) {
-                btnMulai.setText(R.string.sedang_diikuti)
-                btnMulai.backgroundTintList = ColorStateList.valueOf(
-                    ContextCompat.getColor(context, R.color.sporta_charcoal)
-                )
-            } else {
-                btnMulai.setText(R.string.lihat_program)
-                btnMulai.backgroundTintList = ColorStateList.valueOf(
-                    ContextCompat.getColor(context, R.color.sporta_red)
-                )
-            }
-
-            root.setOnClickListener { onTombolClick(program) }
-            btnMulai.setOnClickListener { onTombolClick(program) }
+            tvLevel.tampilkanLevel(program.level)
+            diikuti.isVisible = program.diikuti
+            foto.setImageResource(program.sampul)
+            foto.transitionName = "program-" + program.id
+            root.setOnClickListener { buka(program, foto) }
         }
     }
 }

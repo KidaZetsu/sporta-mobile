@@ -14,7 +14,6 @@
     <string name="katalog_lokal">Katalog lokal</string>
     <string name="katalog_supabase">Katalog dari Supabase</string>
     <string name="katalog_gagal">Katalog online tidak tersedia · memakai data lokal</string>
-    <string name="katalog_info_program">%1$s · %2$s · %3$d gerakan</string>
     <string name="auth_tamu">Tamu</string>
     <string name="auth_judul">Selamat datang!</string>
     <string name="auth_info">Masuk untuk melanjutkan latihanmu.</string>
@@ -44,13 +43,29 @@
     <string name="statistik_latihan">%1$d sesi · %2$d repetisi · %3$d hari beruntun</string>
     <string name="streak_hari">%1$d hari beruntun</string>
     <string name="catat_ini">Catat latihan ini</string>
-    <string name="panduan_online">Panduan online</string>
+    <string name="panduan_online">Panduan YouTube</string>
+    <string name="pencarian_youtube">cara melakukan %1$s</string>
+    <string name="youtube_gagal">Pasang YouTube atau browser untuk membuka panduan.</string>
+    <string name="semua_level">Semua level</string>
+    <string name="pilih_level">Tingkat kesulitan</string>
+    <string name="simpan_favorit">Simpan %1$s ke favorit</string>
+    <string name="hapus_favorit">Hapus %1$s dari favorit</string>
+    <string name="lihat_favorit">Tampilkan gerakan favorit</string>
+    <string name="semua_katalog">Tampilkan semua gerakan</string>
+    <string name="nomor_langkah">%1$d</string>
+    <string name="fokus_detail">Fokus otot</string>
+    <string name="program_kosong">Belum ada program untuk pilihan ini.</string>
+    <string name="program_saya">Diikuti</string>
+    <string name="label_set">Set</string>
+    <string name="label_rep">Repetisi</string>
+    <string name="label_durasi">Detik</string>
+    <string name="label_istirahat">Istirahat</string>
+    <string name="waktu_istirahat">45 dtk</string>
     <string name="semua_otot">Semua otot</string>
     <string name="reset_filter">Reset filter</string>
     <string name="jumlah_gerakan">%1$d gerakan</string>
     <string name="program_ringkas">%1$s · %2$d program diikuti</string>
     <string name="lihat_program">Lihat program</string>
-    <string name="sedang_diikuti">Sedang diikuti</string>
     <string name="kembali">Kembali</string>
     <string name="urutan_latihan">Urutan latihan</string>
     <string name="ikuti_program">Ikuti program</string>
@@ -67,8 +82,6 @@
     <string name="keluar">Keluar</string>
     <string name="konfirmasi_keluar">Keluar dari akun Sporta di perangkat ini?</string>
     <string name="langkah_gerakan">Cara melakukan gerakan</string>
-    <string name="m4_otot">Otot: %1$s</string>
-    <string name="m4_target">Target: %1$s</string>
     <string-array name="judul_tips">
         <item>Pemanasan dulu</item>
         <item>Atur napasmu</item>
@@ -89,7 +102,6 @@
     <string name="m4_mahir">Mahir</string>
     <string name="m4_cari">Cari gerakan atau otot</string>
     <string name="m4_tidak_ada">Gerakan tidak ditemukan</string>
-    <string name="m4_foto">Foto gerakan</string>
     <string name="m4_daftar_judul">Buat akun Sporta</string>
     <string name="m4_daftar_info">Pakai email untuk menyimpan sesi akunmu di perangkat ini.</string>
     <string name="form_judul">Catat sesi latihanmu</string>
@@ -112,7 +124,6 @@
     <string name="batal">Batal</string>
     <string name="program_info">%1$s · %2$d gerakan</string>
     <string name="target_riwayat">%1$d set × %2$d rep</string>
-    <string name="panduan_nama">Panduan %1$s</string>
     <string name="hapus_nama">Hapus catatan %1$s</string>
     <string name="tutorial_judul_1">Selamat Datang, Spartan!</string>
     <string name="tutorial_isi_1">Sporta adalah direktori latihan di rumah tanpa alat. Pilih gerakan, ikuti, dan bangun kebiasaanmu.</string>

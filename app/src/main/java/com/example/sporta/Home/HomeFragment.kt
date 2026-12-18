@@ -13,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.sporta.BaseActivity
 import com.example.sporta.DetailActivity
+import com.example.sporta.ui.ikonOtot
 import com.example.sporta.Home.tutorial.TutorialHomeActivity
 import com.example.sporta.Program.DetailProgramActivity
 import com.example.sporta.Progress.streak
@@ -36,15 +37,6 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
-    private val ikonOtot = mapOf(
-        "Dada" to R.drawable.otot_dada,
-        "Perut" to R.drawable.otot_perut,
-        "Kaki" to R.drawable.otot_kaki,
-        "Lengan" to R.drawable.otot_lengan,
-        "Bahu" to R.drawable.otot_bahu,
-        "Bokong" to R.drawable.otot_bokong
-    )
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val b = FragmentHomeBinding.bind(view)

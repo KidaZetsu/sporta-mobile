@@ -1,6 +1,7 @@
 package com.example.sporta.Latihan
 
 import com.example.sporta.Gerakan.GerakanModel
+import com.example.sporta.R
 
 data class ProgramModel(
     val nama: String,
@@ -11,7 +12,17 @@ data class ProgramModel(
     val diikuti: Boolean = false,
     val id: Long = 0,
     val gerakanBerurutan: List<GerakanModel> = emptyList()
-)
+) {
+    val sampul: Int
+        get() = when (id) {
+            1L -> R.drawable.login_atlet
+            2L -> R.drawable.program_pagi
+            3L -> R.drawable.banner_program
+            4L -> R.drawable.program_perut
+            5L -> R.drawable.program_kaki
+            else -> R.drawable.program_tubuh
+        }
+}
 
 // Sumber data program latihan
 object ProgramData {
