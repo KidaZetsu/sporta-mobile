@@ -47,7 +47,12 @@ class BaseActivity : AppCompatActivity() {
             replaceFragment(layar)
             true
         }
+        binding.bottomNavView.setOnItemReselectedListener { }
         if (savedInstanceState == null) bukaTujuan(intent)
+    }
+
+    fun bukaProfil() {
+        binding.bottomNavView.selectedItemId = R.id.profil
     }
 
     fun bukaGerakan(otot: String? = null) {
@@ -70,7 +75,6 @@ class BaseActivity : AppCompatActivity() {
             transaksi.setCustomAnimations(R.animator.tab_masuk, R.animator.tab_keluar)
         }
         transaksi.replace(binding.fragmentContainer.id, fragment)
-            // .addToBackStack(null) sengaja dinonaktifkan: saat Back langsung keluar aplikasi
             .commit()
     }
 }

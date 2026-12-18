@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="21dp" android:height="21dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@color/sporta_orange"
+        android:pathData="M12,23C4,23 1,15 6,8C6,11 7,12 8,12C12,9 12,5 10,1C16,3 17,8 17,11L19,8C24,16 19,23 12,23Z" />
+    <path android:fillColor="#FFCB47" android:pathData="M12,23C7,21 10,17 13,13C13,17 19,19 12,23Z" />
+</vector>

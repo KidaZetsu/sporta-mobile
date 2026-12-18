@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">Sporta</string>
     <string name="app_tagline">Disiplin. Konsisten. Di mana saja.</string>
-    <string name="app_version">Versi 1.0</string>
     <string name="nav_home">Beranda</string>
     <string name="nav_gerakan">Gerakan</string>
     <string name="nav_program">Program</string>
@@ -17,15 +16,13 @@
     <string name="katalog_gagal">Katalog online tidak tersedia · memakai data lokal</string>
     <string name="katalog_info_program">%1$s · %2$s · %3$d gerakan</string>
     <string name="auth_tamu">Tamu</string>
-    <string name="auth_judul">Selamat datang, Spartan!</string>
-    <string name="auth_info">Masuk ke akunmu atau lanjutkan sebagai tamu.</string>
+    <string name="auth_judul">Selamat datang!</string>
+    <string name="auth_info">Masuk untuk melanjutkan latihanmu.</string>
     <string name="auth_email">Email</string>
     <string name="auth_nama">Nama pengguna</string>
     <string name="auth_sandi">Kata sandi</string>
     <string name="auth_masuk">Masuk</string>
-    <string name="auth_buat">Buat akun baru</string>
     <string name="auth_daftar">Daftar</string>
-    <string name="auth_sudah">Sudah punya akun? Masuk</string>
     <string name="auth_guest">Masuk sebagai Tamu</string>
     <string name="auth_atau">atau</string>
     <string name="auth_sibuk">Memproses…</string>
@@ -40,7 +37,6 @@
     <string name="auth_daftar_gagal">Pendaftaran ditolak. Periksa email dan kekuatan kata sandi, atau masuk jika sudah terdaftar.</string>
     <string name="auth_limit">Terlalu banyak percobaan. Coba lagi nanti.</string>
     <string name="auth_sesi_berakhir">Sesi telah berakhir. Silakan masuk kembali.</string>
-    <string name="auth_sapaan">Halo, %1$s</string>
     <string name="auth_guest_note">Catatan tamu tersimpan di perangkat ini dan terpisah dari catatan akun.</string>
     <string name="riwayat_gagal_akses">Catatan tidak tersedia untuk sesi ini.</string>
     <string name="riwayat_hapus_gagal">Gagal menghapus catatan. Coba lagi.</string>
@@ -61,11 +57,8 @@
     <string name="berhenti_program">Berhenti mengikuti</string>
     <string name="program_tidak_tersedia">Program tidak tersedia di katalog ini</string>
     <string name="nomor_gerakan">%1$d. %2$s</string>
-    <string name="pilih_gerakan">Pilih gerakan</string>
-    <string name="lanjut_program">Lanjutkan %1$s</string>
-    <string name="fokus_otot">Pilih fokus otot</string>
+    <string name="fokus_otot">Fokus otot</string>
     <string name="rekomendasi_judul">Rekomendasi hari ini</string>
-    <string name="rekomendasi_info">%1$s · %2$s</string>
     <string name="tutorial_sporta">Panduan aplikasi</string>
     <string name="mode_tamu">Mode tamu</string>
     <string name="akun_sporta">Akun Sporta</string>
@@ -131,4 +124,15 @@
     <string name="berikutnya">Lanjut</string>
     <string name="selesai">Selesai</string>
     <string name="halaman_panduan">%1$d / %2$d</string>
+    <string name="halo_nama">Halo, %1$s!</string>
+    <string name="jumlah_hari">%1$d hari</string>
+    <string name="target_mingguan">Target mingguan</string>
+    <string name="target_hasil">%1$d/%2$d hari</string>
+    <string name="target_dialog">Pilih jumlah hari latihan per minggu</string>
+    <string name="program_pilihan">Program pilihan</string>
+    <string name="program_aktif">Program diikuti</string>
+    <string name="semua_gerakan">Lihat semua</string>
+    <string name="hari_selesai">%1$s, sudah latihan</string>
+    <string name="hari_ini">%1$s, hari ini</string>
+    <string name="aksi_profil">Buka profil %1$s</string>
 </resources>

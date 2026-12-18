@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/sporta_background"
+    android:background="@color/white"
     tools:context=".BaseActivity">
 
     <FrameLayout
@@ -20,6 +20,15 @@
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav_view"
+        android:background="@color/white"
+        app:backgroundTint="@color/white"
+        app:elevation="0dp"
+        app:itemIconTint="@color/nav_warna"
+        app:itemTextColor="@color/nav_warna"
+        app:itemTextAppearanceActive="@style/SportaNav"
+        app:itemTextAppearanceInactive="@style/SportaNav"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemHorizontalTranslationEnabled="false"
         app:labelVisibilityMode="labeled"
         app:itemIconSize="@dimen/sporta_icon_size"
         android:layout_width="match_parent"

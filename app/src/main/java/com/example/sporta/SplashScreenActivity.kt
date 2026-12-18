@@ -23,7 +23,15 @@ class SplashScreenActivity : AppCompatActivity() {
         pasangInset(binding.root, bilahGelap = true)
 
         lifecycleScope.launch {
-            delay(600)
+            if (android.animation.ValueAnimator.areAnimatorsEnabled()) {
+                with(binding.merek) {
+                    scaleX = 0.86f
+                    scaleY = 0.86f
+                    alpha = 0f
+                    animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(380).start()
+                }
+                delay(600)
+            }
             val isLogin = Sesi.pemilik(this@SplashScreenActivity) != null
             val target = if (isLogin) {
                 BaseActivity::class.java

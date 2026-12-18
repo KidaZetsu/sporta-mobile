@@ -15,6 +15,7 @@ import com.example.sporta.data.Sesi
 import com.example.sporta.databinding.ActivityLoginBinding
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import com.google.android.material.tabs.TabLayout
 import retrofit2.HttpException
 import java.io.IOException
 
@@ -61,13 +62,21 @@ class LoginActivity : AppCompatActivity() {
         setContentView(binding.root)
         pasangInset(binding.root)
 
-        binding.btnMode.setOnClickListener {
-            model.daftar = !model.daftar
-            model.pesan.value = null
-            binding.tilEmail.error = null
-            binding.tilPassword.error = null
-            binding.tilUsername.error = null
-            render()
+        with(binding.mode) {
+            addTab(newTab().setText(R.string.auth_masuk), !model.daftar)
+            addTab(newTab().setText(R.string.auth_daftar), model.daftar)
+            addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+                override fun onTabSelected(tab: TabLayout.Tab) {
+                    model.daftar = tab.position == 1
+                    binding.tilEmail.error = null
+                    binding.tilPassword.error = null
+                    binding.tilUsername.error = null
+                    model.pesan.value = null
+                }
+
+                override fun onTabUnselected(tab: TabLayout.Tab) = Unit
+                override fun onTabReselected(tab: TabLayout.Tab) = Unit
+            })
         }
         binding.btnLogin.setOnClickListener { kirim() }
         binding.btnGuest.setOnClickListener {
@@ -92,9 +101,10 @@ class LoginActivity : AppCompatActivity() {
             model.daftar -> R.string.auth_daftar
             else -> R.string.auth_masuk
         })
-        btnMode.setText(if (model.daftar) R.string.auth_sudah else R.string.auth_buat)
         btnLogin.isEnabled = !sibuk && Sesi.tersedia
-        btnMode.isEnabled = btnLogin.isEnabled
+        for (index in 0 until mode.tabCount) {
+            mode.getTabAt(index)?.view?.isEnabled = !sibuk
+        }
         btnGuest.isEnabled = !sibuk
         listOf(edtEmail, edtPassword, edtUsername).forEach { it.isEnabled = !sibuk }
     }
