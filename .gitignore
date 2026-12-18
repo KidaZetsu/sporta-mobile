@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Catatan kerja lokal
+/AGENTS.md
+/docs/
