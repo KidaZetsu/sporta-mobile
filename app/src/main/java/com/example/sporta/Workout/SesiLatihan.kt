@@ -27,9 +27,15 @@ data class Langkah(
 enum class Fase { PERSIAPAN, AKTIF, ISTIRAHAT, TINJAU, RINGKASAN }
 
 // Simpan urutan saat Mulai ditekan agar perubahan jaringan tidak mengubah sesi berjalan.
-class SesiLatihan(val judul: String, val pemilik: String, val langkah: List<Langkah>) : Serializable {
+class SesiLatihan(
+    val judul: String,
+    val pemilik: String,
+    val langkah: List<Langkah>,
+    private val istirahat: Int = TargetLatihan.ISTIRAHAT,
+    val getaran: Boolean = true
+) : Serializable {
     init {
-        require(langkah.isNotEmpty())
+        require(langkah.isNotEmpty() && istirahat > 0)
     }
 
     val id = UUID.randomUUID().toString()
@@ -52,7 +58,7 @@ class SesiLatihan(val judul: String, val pemilik: String, val langkah: List<Lang
     val detikTahan get() = total(true)
     val batasMs get() = when (fase) {
         Fase.PERSIAPAN -> 3000L
-        Fase.ISTIRAHAT -> TargetLatihan.ISTIRAHAT * 1000L
+        Fase.ISTIRAHAT -> istirahat * 1000L
         Fase.AKTIF -> if (sekarang.target.waktu) sekarang.target.jumlah * 1000L else 0L
         else -> 0L
     }

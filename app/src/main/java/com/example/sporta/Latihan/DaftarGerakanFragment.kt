@@ -66,6 +66,7 @@ class DaftarGerakanFragment : Fragment(R.layout.fragment_daftar_gerakan) {
         }
         parentFragmentManager.setFragmentResultListener("filterOtot", viewLifecycleOwner) { _, data ->
             otot = data.getString("otot").orEmpty()
+            hanyaFavorit = data.getBoolean("favorit")
             tampilkanKategori()
         }
         KatalogRepository.katalog.observe(viewLifecycleOwner) {

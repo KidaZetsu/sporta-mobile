@@ -2,7 +2,6 @@ package com.example.sporta.Progress
 
 import android.animation.ValueAnimator
 import android.app.DatePickerDialog
-import android.content.Context
 import android.content.Intent
 import android.graphics.Matrix
 import android.os.Bundle
@@ -21,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.sporta.R
 import com.example.sporta.data.AppDatabase
 import com.example.sporta.data.KatalogRepository
+import com.example.sporta.data.Pengaturan
 import com.example.sporta.data.Sesi
 import com.example.sporta.data.entity.RiwayatEntity
 import com.example.sporta.databinding.ItemBatangBinding
@@ -139,8 +139,8 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
                 .setPositiveButton(R.string.tutup_sesi, null)
                 .show()
         }
-        val tujuan = requireContext().getSharedPreferences("target_mingguan", Context.MODE_PRIVATE)
-        target.text = getString(R.string.target_hasil, data.hariAktif, tujuan.getInt(pemilik, 4))
+        val tujuan = Pengaturan(requireContext(), pemilik)
+        target.text = getString(R.string.target_hasil, data.hariAktif, tujuan.hari)
         val senin = kini.with(DayOfWeek.MONDAY)
         val pendek = DateTimeFormatter.ofPattern("d MMM", bahasa)
         periode.text = getString(R.string.periode_pekan, senin.format(pendek), senin.plusDays(6).format(pendek))

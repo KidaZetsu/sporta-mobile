@@ -205,4 +205,23 @@
     <string name="tanggal_kosong">Tidak ada latihan pada tanggal ini.</string>
     <string name="form_detik">Detik per set</string>
     <string name="ringkas_terpandu">%1$d set · %2$02d:%3$02d</string>
+
+    <string name="profil_tamu">Riwayat tamu tersimpan di perangkat ini.</string>
+    <string name="latihan_saya">Latihan saya</string>
+    <string name="pengaturan">Pengaturan</string>
+    <string name="nama_tampilan">Nama tampilan</string>
+    <string name="ubah_nama">Ubah nama tampilan</string>
+    <string name="nama_lokal">Nama ini muncul di Profil dan Beranda pada perangkat ini.</string>
+    <string name="nama_asli">Atur ulang</string>
+    <string name="ubah_foto">Ubah foto profil</string>
+    <string name="pilih_foto">Pilih foto dari perangkat</string>
+    <string name="hapus_foto">Gunakan inisial</string>
+    <string name="foto_gagal">Foto profil gagal diperbarui. Silakan coba lagi.</string>
+    <string name="gerakan_favorit">Gerakan favorit</string>
+    <string name="atur_istirahat">Waktu istirahat</string>
+    <string name="durasi_istirahat">%1$d detik</string>
+    <string name="getaran">Getaran latihan</string>
+    <string name="getaran_info">Getaran saat fase latihan berganti, mengikuti pengaturan perangkat</string>
+    <string name="tentang_sporta">Tentang Sporta</string>
+    <string name="tentang_isi">Sporta versi %1$s\n\nTemukan gerakan, ikuti program latihan di rumah, dan pantau aktivitas mingguanmu.\n\nKatalog bawaan tetap tersedia saat offline. Riwayat, favorit, program yang diikuti, nama tampilan, foto, dan pengaturan tersimpan di perangkat ini. Data tamu terpisah dari data akun.</string>
 </resources>

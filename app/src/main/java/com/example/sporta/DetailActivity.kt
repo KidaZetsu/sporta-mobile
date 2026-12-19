@@ -17,6 +17,8 @@ import com.example.sporta.Workout.Langkah
 import com.example.sporta.Workout.LatihanActivity
 import com.example.sporta.Workout.TargetLatihan
 import com.example.sporta.data.Favorit
+import com.example.sporta.data.Pengaturan
+import com.example.sporta.data.Sesi
 import com.example.sporta.databinding.ActivityDetailBinding
 import com.example.sporta.databinding.ItemPetunjukBinding
 import com.example.sporta.ui.ikonOtot
@@ -93,7 +95,8 @@ class DetailActivity : AppCompatActivity() {
             setLatihan.label.setText(R.string.label_set)
             jumlah.nilai.text = hasil.jumlah.toString()
             jumlah.label.setText(if (hasil.waktu) R.string.label_durasi else R.string.label_rep)
-            istirahat.nilai.text = getString(R.string.waktu_istirahat, TargetLatihan.ISTIRAHAT)
+            val detik = Sesi.pemilik(this@DetailActivity)?.let { Pengaturan(this@DetailActivity, it).istirahat }
+            istirahat.nilai.text = getString(R.string.waktu_istirahat, detik ?: TargetLatihan.ISTIRAHAT)
             istirahat.label.setText(R.string.label_istirahat)
         }
     }

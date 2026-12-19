@@ -1,7 +1,6 @@
 package com.example.sporta.Home
 
 import android.animation.ValueAnimator
-import android.content.Context
 import android.content.Intent
 import android.graphics.Matrix
 import android.os.Bundle
@@ -16,17 +15,18 @@ import com.example.sporta.DetailActivity
 import com.example.sporta.ui.ikonOtot
 import com.example.sporta.Home.tutorial.TutorialHomeActivity
 import com.example.sporta.Program.DetailProgramActivity
+import com.example.sporta.Profil.FotoProfil
 import com.example.sporta.Progress.streak
 import com.example.sporta.R
 import com.example.sporta.data.AppDatabase
 import com.example.sporta.data.Katalog
 import com.example.sporta.data.KatalogRepository
+import com.example.sporta.data.Pengaturan
 import com.example.sporta.data.ProgramDiikuti
 import com.example.sporta.data.Sesi
 import com.example.sporta.databinding.FragmentHomeBinding
 import com.example.sporta.databinding.ItemHariBinding
 import com.example.sporta.databinding.ItemOtotBinding
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
@@ -44,6 +44,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val pemilik = Sesi.pemilik(host) ?: return
         val nama = Sesi.nama(host).trim().ifBlank { getString(R.string.auth_tamu) }
         b.sapaan.text = getString(R.string.halo_nama, nama.substringBefore(' '))
+        FotoProfil.tampilkan(b.fotoProfil, pemilik)
         b.avatar.text = nama.substring(0, nama.offsetByCodePoints(0, 1)).uppercase()
         b.avatar.contentDescription = getString(R.string.aksi_profil, nama)
         b.avatar.setOnClickListener { host.bukaProfil() }
@@ -84,7 +85,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     private fun amatiPekan(b: FragmentHomeBinding, pemilik: String) {
         val host = requireActivity()
-        val target = host.getSharedPreferences("target_mingguan", Context.MODE_PRIVATE)
+        val target = Pengaturan(host, pemilik)
         val bahasa = Locale.forLanguageTag("id-ID")
         val hariPekan = DayOfWeek.values().map { hari ->
             val item = ItemHariBinding.inflate(layoutInflater, b.pekan, false)
@@ -94,20 +95,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
         var jumlah = 0
         fun tampilkanTarget() {
-            b.target.text = getString(R.string.target_hasil, jumlah, target.getInt(pemilik, 4))
+            b.target.text = getString(R.string.target_hasil, jumlah, target.hari)
         }
-        b.minggu.setOnClickListener {
-            val opsi = Array(7) { getString(R.string.jumlah_hari, it + 1) }
-            MaterialAlertDialogBuilder(host)
-                .setTitle(R.string.target_dialog)
-                .setSingleChoiceItems(opsi, target.getInt(pemilik, 4) - 1) { dialog, posisi ->
-                    target.edit().putInt(pemilik, posisi + 1).apply()
-                    tampilkanTarget()
-                    dialog.dismiss()
-                }
-                .setNegativeButton(R.string.batal, null)
-                .show()
-        }
+        b.minggu.setOnClickListener { target.pilihTarget(host, ::tampilkanTarget) }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {

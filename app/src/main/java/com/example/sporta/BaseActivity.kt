@@ -55,8 +55,16 @@ class BaseActivity : AppCompatActivity() {
         binding.bottomNavView.selectedItemId = R.id.profil
     }
 
-    fun bukaGerakan(otot: String? = null) {
-        supportFragmentManager.setFragmentResult("filterOtot", Bundle().apply { putString("otot", otot) })
+    fun bukaProgramDiikuti() {
+        supportFragmentManager.setFragmentResult("programDiikuti", Bundle())
+        binding.bottomNavView.selectedItemId = R.id.program
+    }
+
+    fun bukaGerakan(otot: String? = null, favorit: Boolean = false) {
+        supportFragmentManager.setFragmentResult("filterOtot", Bundle().apply {
+            putString("otot", otot)
+            putBoolean("favorit", favorit)
+        })
         binding.bottomNavView.selectedItemId = R.id.gerakan
     }
 

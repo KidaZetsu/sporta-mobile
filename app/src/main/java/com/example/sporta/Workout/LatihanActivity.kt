@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.HapticFeedbackConstants
 import android.view.View
 import android.widget.Toast
 import androidx.activity.addCallback
@@ -18,6 +19,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.sporta.BaseActivity
 import com.example.sporta.R
 import com.example.sporta.data.AppDatabase
+import com.example.sporta.data.Pengaturan
 import com.example.sporta.data.Sesi
 import com.example.sporta.data.entity.RiwayatEntity
 import com.example.sporta.databinding.ActivityLatihanBinding
@@ -33,7 +35,8 @@ class LatihanActivity : AppCompatActivity() {
 
         fun buka(context: Context, nama: String, langkah: List<Langkah>) {
             val pemilik = Sesi.pemilik(context) ?: return
-            val sesi = SesiLatihan(nama, pemilik, langkah)
+            val opsi = Pengaturan(context, pemilik)
+            val sesi = SesiLatihan(nama, pemilik, langkah, opsi.istirahat, opsi.getaran)
             context.startActivity(Intent(context, LatihanActivity::class.java).putExtra(SESI, sesi))
         }
     }
@@ -43,6 +46,7 @@ class LatihanActivity : AppCompatActivity() {
     private var terakhir = 0L
     private var menyimpan = false
     private var detikTerakhir = -1L
+    private var faseTerakhir: Fase? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -164,6 +168,12 @@ class LatihanActivity : AppCompatActivity() {
 
     private fun tampilkan() = with(b) {
         val fase = sesi.fase
+        // Hanya beri tanda saat fase berubah, bukan pada setiap detik atau saat layar dibuat ulang.
+        if (sesi.getaran && faseTerakhir != null && faseTerakhir != fase &&
+            fase != Fase.TINJAU && fase != Fase.PERSIAPAN && hasWindowFocus()) {
+            root.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+        }
+        faseTerakhir = fase
         val selesai = fase == Fase.RINGKASAN
         aktif.isVisible = !selesai
         info.visibility = if (selesai) View.INVISIBLE else View.VISIBLE

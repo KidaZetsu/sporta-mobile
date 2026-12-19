@@ -35,7 +35,10 @@ object Sesi {
     private val api by lazy { retrofit.create(AuthApi::class.java) }
     private fun prefs(c: Context) = c.getSharedPreferences("sesi_sporta", Context.MODE_PRIVATE)
     fun pemilik(c: Context): String? = prefs(c).getString("id", null)
-    fun nama(c: Context): String = prefs(c).getString("nama", null) ?: c.getString(R.string.auth_tamu)
+    fun nama(c: Context): String {
+        val panggilan = pemilik(c)?.let { Pengaturan(c, it).nama }
+        return panggilan ?: prefs(c).getString("nama", null) ?: c.getString(R.string.auth_tamu)
+    }
 
     fun tamu(c: Context) {
         prefs(c).edit().clear().putString("id", TAMU).apply()

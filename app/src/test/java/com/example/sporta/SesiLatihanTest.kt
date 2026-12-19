@@ -78,6 +78,29 @@ class SesiLatihanTest {
         assertEquals(45L, sesi.detikTahan)
     }
 
+    @Test fun pengaturanIstirahatDanGetaranMengikutiSesi() {
+        val sesi = SesiLatihan("Squat", "guest", listOf(squat), istirahat = 15, getaran = false)
+        sesi.hitung(3000)
+        sesi.konfirmasi()
+        assertEquals(false, sesi.getaran)
+        assertEquals(15000L, sesi.sisaMs)
+        sesi.hitung(14999)
+        assertEquals(Fase.ISTIRAHAT, sesi.fase)
+        sesi.hitung(1)
+        assertEquals(Fase.AKTIF, sesi.fase)
+        assertEquals(15000L, sesi.durasiMs)
+    }
+
+    @Test fun waktuIstirahatAntargerakanTidakMenambahWaktuTahan() {
+        val sesi = SesiLatihan("Program", "guest", listOf(plank, squat), istirahat = 120)
+        sesi.hitung(48000)
+        assertEquals(120000L, sesi.sisaMs)
+        sesi.hitung(120000)
+        assertEquals(Fase.AKTIF, sesi.fase)
+        assertEquals(45L, sesi.detikTahan)
+        assertEquals(165000L, sesi.durasiMs)
+    }
+
     @Test fun riwayatManualDanTerpanduBerbedaCaraHitung() {
         val lama = RiwayatEntity(pemilik = "guest", namaGerakan = "Squat", jumlahSet = 2, jumlahRep = 11)
         val program = lama.copy(idSesi = "a", jumlahSet = 6, jumlahRep = 0, repetisiSesi = 30, detikTahan = 45)

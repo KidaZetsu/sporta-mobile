@@ -30,8 +30,16 @@ class ProgramLatihanFragment : Fragment(R.layout.fragment_program_latihan) {
         val opsi = listOf(R.string.m4_semua, R.string.program_saya, R.string.m4_pemula,
             R.string.m4_menengah, R.string.m4_mahir).map { getString(it) }
         pilihan = savedInstanceState?.getString("pilihan") ?: opsi.first()
-        binding.filter.pasangFilter(opsi, pilihan) {
-            pilihan = it
+        fun pasangPilihan() {
+            binding.filter.pasangFilter(opsi, pilihan) {
+                pilihan = it
+                tampilkanDaftar()
+            }
+        }
+        pasangPilihan()
+        parentFragmentManager.setFragmentResultListener("programDiikuti", viewLifecycleOwner) { _, _ ->
+            pilihan = getString(R.string.program_saya)
+            pasangPilihan()
             tampilkanDaftar()
         }
 
