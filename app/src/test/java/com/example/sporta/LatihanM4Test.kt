@@ -1,5 +1,6 @@
 package com.example.sporta
 
+import com.example.sporta.Latihan.GerakanData
 import com.example.sporta.Latihan.ProgramData
 import com.example.sporta.Progress.streak
 import com.example.sporta.data.entity.RiwayatEntity
@@ -22,6 +23,15 @@ class LatihanM4Test {
         assertEquals(2, streak(listOf(catatan(1), catatan(2)), zona, hariIni))
         assertEquals(0, streak(listOf(catatan(2)), zona, hariIni))
         assertEquals(0, streak(emptyList(), zona, hariIni))
+    }
+
+    @Test fun katalogBawaanLengkapDanSetiapLangkahMemilikiIlustrasi() {
+        val gerakan = GerakanData.semua
+        assertEquals(12, gerakan.size)
+        assertEquals(gerakan.size, gerakan.distinctBy { it.nama }.size)
+        assertEquals(gerakan.size, gerakan.distinctBy { it.gambar }.size)
+        val langkah = ProgramData.semua.flatMap { it.gerakanBerurutan }
+        assertEquals(gerakan.toSet(), langkah.toSet())
     }
 
     @Test fun programOfflineMempertahankanUrutanDanPengulangan() {
