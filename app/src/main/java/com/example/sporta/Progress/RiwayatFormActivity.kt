@@ -5,6 +5,9 @@ import com.example.sporta.data.KatalogRepository
 import com.example.sporta.data.Sesi
 import com.example.sporta.ui.pasangInset
 import android.os.Bundle
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
+import com.example.sporta.Workout.TargetLatihan
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -54,7 +57,9 @@ class RiwayatFormActivity : AppCompatActivity() {
             setHomeAsUpIndicator(R.drawable.ic_arrow_back)
         }
 
+        binding.actGerakan.doAfterTextChanged { tampilkanSatuan() }
         KatalogRepository.katalog.observe(this) { katalog ->
+            tampilkanSatuan()
             supportActionBar?.setSubtitle(katalog.status)
             binding.actGerakan.setAdapter(ArrayAdapter(
                 this, android.R.layout.simple_dropdown_item_1line, katalog.gerakan.map { it.nama }
@@ -83,7 +88,7 @@ class RiwayatFormActivity : AppCompatActivity() {
             } catch (e: android.database.SQLException) {
                 null
             }
-            if (data == null) {
+            if (data == null || data.idSesi != null) {
                 Toast.makeText(this@RiwayatFormActivity, R.string.riwayat_gagal_akses, Toast.LENGTH_SHORT).show()
                 finish()
                 return@launch
@@ -92,9 +97,26 @@ class RiwayatFormActivity : AppCompatActivity() {
             // false = jangan memfilter dropdown, supaya semua pilihan tetap muncul
             binding.actGerakan.setText(data.namaGerakan, false)
             binding.etSet.setText(data.jumlahSet.toString())
-            binding.etRep.setText(data.jumlahRep.toString())
+            val nilai = if (data.detikTahan > 0) data.detikTahan / data.jumlahSet else data.jumlahRep
+            binding.etRep.setText(nilai.toString())
             binding.etCatatan.setText(data.catatan)
         }
+    }
+
+    // Catatan lama mempertahankan satuan asli meskipun target katalog berubah.
+    private fun berbasisWaktu(): Boolean {
+        val nama = binding.actGerakan.text.toString()
+        val lama = riwayatLama
+        if (lama != null && nama == lama.namaGerakan) return lama.detikTahan > 0
+        val gerakan = KatalogRepository.katalog.value?.gerakan?.find { it.nama == nama }
+        return gerakan != null && TargetLatihan.baca(gerakan.setRep)?.waktu == true
+    }
+
+    private fun tampilkanSatuan() {
+        val pilihan = KatalogRepository.katalog.value?.gerakan?.find { it.nama == binding.actGerakan.text.toString() }
+        binding.ilustrasi.isVisible = pilihan != null
+        binding.ilustrasi.setImageResource(pilihan?.gambar ?: 0)
+        binding.tilRep.hint = getString(if (berbasisWaktu()) R.string.form_detik else R.string.form_rep)
     }
 
     private fun simpan() {
@@ -104,18 +126,21 @@ class RiwayatFormActivity : AppCompatActivity() {
 
         val gerakan = binding.actGerakan.text.toString().trim()
         val jumlahSet = binding.etSet.text.toString().toIntOrNull()
-        val jumlahRep = binding.etRep.text.toString().toIntOrNull()
+        val nilai = binding.etRep.text.toString().toIntOrNull()
         val catatan = binding.etCatatan.text.toString().trim()
 
         // Validasi: tampilkan pesan di bawah kolom yang bermasalah
         binding.tilGerakan.error = if (gerakan.isEmpty()) getString(R.string.pilih_gerakan_dulu) else null
         binding.tilSet.error = if (jumlahSet == null || jumlahSet < 1) getString(R.string.minimal_satu) else null
-        binding.tilRep.error = if (jumlahRep == null || jumlahRep < 1) getString(R.string.minimal_satu) else null
+        binding.tilRep.error = if (nilai == null || nilai < 1) getString(R.string.minimal_satu) else null
 
         if (gerakan.isEmpty() || jumlahSet == null || jumlahSet < 1 ||
-            jumlahRep == null || jumlahRep < 1
+            nilai == null || nilai < 1
         ) return
 
+        val waktu = berbasisWaktu()
+        val jumlahRep = if (waktu) 0 else nilai
+        val detik = if (waktu) jumlahSet.toLong() * nilai else 0L
         binding.btnSimpan.isEnabled = false
         lifecycleScope.launch {
             try {
@@ -128,12 +153,13 @@ class RiwayatFormActivity : AppCompatActivity() {
                             namaGerakan = gerakan,
                             jumlahSet = jumlahSet,
                             jumlahRep = jumlahRep,
+                            detikTahan = detik,
                             catatan = catatan
                         )
                     )
                     Toast.makeText(this@RiwayatFormActivity, getString(R.string.catatan_tersimpan), Toast.LENGTH_SHORT).show()
                 } else {
-                    check(db.riwayatDao().update(lama.id, pemilik, gerakan, jumlahSet, jumlahRep, catatan) == 1)
+                    check(db.riwayatDao().update(lama.id, pemilik, gerakan, jumlahSet, jumlahRep, detik, catatan) == 1)
                     Toast.makeText(this@RiwayatFormActivity, getString(R.string.catatan_diperbarui), Toast.LENGTH_SHORT).show()
                 }
                 if (intent.hasExtra("namaGerakan")) {

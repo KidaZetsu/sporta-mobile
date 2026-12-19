@@ -188,4 +188,21 @@
     <string name="hari_selesai">%1$s, sudah latihan</string>
     <string name="hari_ini">%1$s, hari ini</string>
     <string name="aksi_profil">Buka profil %1$s</string>
+    <string name="beruntun">beruntun</string>
+    <string name="rekor_terbaik">Rekor terbaik %1$d hari</string>
+    <string name="aktivitas_pekan">Aktivitas minggu ini</string>
+    <string name="periode_pekan">%1$s – %2$s · Sesi per hari</string>
+    <string name="sesi_harian">%1$s, %2$d sesi</string>
+    <string name="total_sesi">Sesi</string>
+    <string name="unit_detik">Detik</string>
+    <string name="unit_menit">Menit</string>
+    <string name="statistik_judul">Total seluruh latihan</string>
+    <string name="statistik_info">%1$d sesi · %2$d repetisi\nDurasi tercatat %3$d menit %4$d detik\n\nDurasi mencakup sesi terpandu beserta istirahatnya dan waktu tahan yang dicatat manual. Catatan manual berbasis repetisi tidak memiliki data waktu.</string>
+    <string name="judul_riwayat">Riwayat latihan</string>
+    <string name="pilih_tanggal">Cari riwayat berdasarkan tanggal</string>
+    <string name="lihat_riwayat">Lihat semua</string>
+    <string name="ringkas_riwayat">Ringkas</string>
+    <string name="tanggal_kosong">Tidak ada latihan pada tanggal ini.</string>
+    <string name="form_detik">Detik per set</string>
+    <string name="ringkas_terpandu">%1$d set · %2$02d:%3$02d</string>
 </resources>

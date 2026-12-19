@@ -1,7 +1,9 @@
 package com.example.sporta.Progress
 
 import android.view.LayoutInflater
-import android.view.View
+import android.widget.ImageView
+import androidx.core.view.isVisible
+import com.example.sporta.data.Katalog
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -27,6 +29,13 @@ class RiwayatAdapter(
     private val onItemClick: (RiwayatEntity) -> Unit = {}
 ) : ListAdapter<RiwayatEntity, RiwayatAdapter.RiwayatViewHolder>(SelisihRiwayat) {
 
+    var katalog: Katalog? = null
+        set(value) {
+            if (field == value) return
+            field = value
+            notifyItemRangeChanged(0, itemCount)
+        }
+
     // Format tanggal, dibuat sekali saja
     private val formatTanggal = SimpleDateFormat("dd MMM yyyy, HH.mm", Locale.forLanguageTag("id-ID"))
 
@@ -45,17 +54,22 @@ class RiwayatAdapter(
 
         with(holder.binding) {
             tvNama.text = riwayat.namaGerakan
-            tvTarget.text = if (riwayat.idSesi == null) {
-                root.context.getString(R.string.target_riwayat, riwayat.jumlahSet, riwayat.jumlahRep)
-            } else {
-                root.context.getString(R.string.hasil_sesi, riwayat.jumlahSet,
-                    riwayat.totalRep(), riwayat.detikTahan, riwayat.durasiMs / 60000, riwayat.durasiMs / 1000 % 60)
+            val program = katalog?.program?.find { it.nama == riwayat.namaGerakan }
+            val gerakan = katalog?.gerakan?.find { it.nama == riwayat.namaGerakan }
+            foto.scaleType = if (program != null) ImageView.ScaleType.CENTER_CROP else ImageView.ScaleType.FIT_CENTER
+            foto.setImageResource(program?.sampul ?: gerakan?.gambar ?: R.drawable.ic_gerakan)
+            tvTarget.text = when {
+                riwayat.idSesi != null -> root.context.getString(R.string.ringkas_terpandu,
+                    riwayat.jumlahSet, riwayat.durasiMs / 60000, riwayat.durasiMs / 1000 % 60)
+                riwayat.detikTahan > 0 -> root.context.getString(R.string.sesi_waktu_set,
+                    riwayat.jumlahSet, riwayat.detikTahan / riwayat.jumlahSet)
+                else -> root.context.getString(R.string.target_riwayat, riwayat.jumlahSet, riwayat.jumlahRep)
             }
             tvTanggal.text = formatTanggal.format(Date(riwayat.tanggal))
 
             // Catatan opsional: disembunyikan kalau kosong
             tvCatatan.text = riwayat.catatan
-            tvCatatan.visibility = if (riwayat.catatan.isBlank()) View.GONE else View.VISIBLE
+            tvCatatan.isVisible = riwayat.idSesi == null && riwayat.catatan.isNotBlank()
 
             btnHapus.contentDescription = root.context.getString(R.string.hapus_nama, riwayat.namaGerakan)
             btnHapus.setOnClickListener { onHapusClick(riwayat) }

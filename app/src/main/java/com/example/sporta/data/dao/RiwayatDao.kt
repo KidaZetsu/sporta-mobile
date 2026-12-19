@@ -25,8 +25,8 @@ interface RiwayatDao {
     suspend fun simpanSesi(riwayat: RiwayatEntity): Long
 
     @Query("""UPDATE riwayat_latihan SET namaGerakan = :nama, jumlahSet = :setBaru,
-              jumlahRep = :rep, catatan = :catatan WHERE id = :id AND pemilik = :pemilik AND idSesi IS NULL""")
-    suspend fun update(id: Int, pemilik: String, nama: String, setBaru: Int, rep: Int, catatan: String): Int
+              jumlahRep = :rep, detikTahan = :detik, catatan = :catatan WHERE id = :id AND pemilik = :pemilik AND idSesi IS NULL""")
+    suspend fun update(id: Int, pemilik: String, nama: String, setBaru: Int, rep: Int, detik: Long, catatan: String): Int
 
     @Query("DELETE FROM riwayat_latihan WHERE id = :id AND pemilik = :pemilik")
     suspend fun delete(id: Int, pemilik: String): Int
